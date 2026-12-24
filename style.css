@@ -4,6 +4,8 @@
    Modern Professional Design
 ========================== */
 
+/* GLOBAL */
+
 * {
     margin: 0;
     padding: 0;
@@ -35,12 +37,13 @@ header {
 .navbar {
     max-width: 1150px;
     margin: auto;
-    padding: 20px;
+    padding: 15px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+/* LOGO */
 
 .logo {
     display: flex;
@@ -48,37 +51,39 @@ header {
     gap: 10px;
     font-size: 25px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .logo img {
     width: 42px;
     height: 42px;
+    min-width: 42px;
     border-radius: 50%;
     object-fit: cover;
     object-position: center;
     border: 2px solid #38bdf8;
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+    flex-shrink: 0;
 }
 
 .logo span {
     color: #38bdf8;
 }
 
-
-.logo span {
-    color: #38bdf8;
-}
+/* NAVIGATION MENU */
 
 .navbar ul {
     display: flex;
     list-style: none;
     gap: 30px;
+    align-items: center;
 }
 
 .navbar ul li a {
     color: #ffffff;
     text-decoration: none;
     font-size: 14px;
+    font-weight: 500;
     transition: 0.3s;
 }
 
@@ -263,10 +268,15 @@ footer {
     .navbar {
         flex-direction: column;
         gap: 15px;
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 22px;
     }
 
     .navbar ul {
-        gap: 15px;
+        gap: 18px;
         flex-wrap: wrap;
         justify-content: center;
     }
@@ -274,7 +284,7 @@ footer {
     .hero {
         flex-direction: column-reverse;
         text-align: center;
-        padding-top: 45px;
+        padding: 45px 20px;
     }
 
     .hero-image img {
@@ -301,5 +311,33 @@ footer {
 
     .section h2 {
         font-size: 28px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo img {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+
+    .navbar ul li a {
+        font-size: 12px;
+    }
+
+    .hero-image img {
+        width: 220px;
+        height: 290px;
     }
 }
