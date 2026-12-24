@@ -82,7 +82,22 @@
     </p>
 
 </section>
+<!-- SKILL DETAILS POPUP -->
+<div id="skillPopup" class="skill-popup">
+    <div class="popup-content">
+        <button class="close-popup" onclick="closeSkill()">×</button>
 
+        <div class="popup-icon">🚀</div>
+
+        <h2 id="popupTitle">Skill Details</h2>
+
+        <p id="popupMessage">
+            This section is currently updating.
+        </p>
+
+        <span class="coming-soon">Coming Soon...</span>
+    </div>
+</div>
 <!-- PROFESSIONAL SKILLS SECTION -->
 <section id="skills" class="section skills-section">
 
@@ -94,29 +109,17 @@
 
     <div class="professional-skills">
 
-        <div class="skill-card">
-            <div class="skill-icon">⚡</div>
-            <h3>Electrical Engineering</h3>
-            <p>Basic Electrical Circuit Analysis & Electrical Fundamentals</p>
-        </div>
+      <div class="skill-card" onclick="openSkill('Electrical Engineering')">
+    <div class="skill-icon">⚡</div>
 
-        <div class="skill-card">
-            <div class="skill-icon">🔌</div>
-            <h3>Electronics</h3>
-            <p>Electronic Components & Basic Circuit Knowledge</p>
-        </div>
+        <div class="skill-card" onclick="openSkill('Electronic Components & Basic Circuit Knowledge')">
+    <div class="skill-icon">⚡</div>
 
-        <div class="skill-card">
-            <div class="skill-icon">💻</div>
-            <h3>Computer Skills</h3>
-            <p>Computer Operation, Internet & Email Communication</p>
-        </div>
+        <div class="skill-card" onclick="openSkill('Computer Operation, Internet & Email Communication')">
+    <div class="skill-icon">⚡</div>
 
-        <div class="skill-card">
-            <div class="skill-icon">📊</div>
-            <h3>Microsoft Office</h3>
-            <p>MS Word, Excel & PowerPoint</p>
-        </div>
+      <div class="skill-card" onclick="openSkill('MS Word, Excel & PowerPoint')">
+    <div class="skill-icon">⚡</div>
 
         <div class="skill-card">
             <div class="skill-icon">🌐</div>
@@ -124,11 +127,8 @@
             <p>HTML & CSS Fundamentals</p>
         </div>
 
-        <div class="skill-card">
-            <div class="skill-icon">🛠️</div>
-            <h3>Technical Skills</h3>
-            <p>Basic Computer Troubleshooting & Problem Solving</p>
-        </div>
+       <div class="skill-card" onclick="openSkill('HTML & CSS Fundamentals')">
+    <div class="skill-icon">⚡</div>
 
     </div>
 </section>
