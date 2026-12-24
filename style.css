@@ -565,3 +565,46 @@ footer {
     }
 
 }
+/* FORCE HERO TEXT ANIMATION */
+
+.hero-text h3 {
+    animation: fadeUp 1s ease 0.2s both !important;
+}
+
+.hero-text h1 {
+    animation:
+        fadeUp 1s ease 0.5s both,
+        shine 4s linear 1.5s infinite !important;
+}
+
+.hero-text h2 {
+    animation: fadeUp 1s ease 0.8s both !important;
+}
+
+.hero-text p {
+    animation: fadeUp 1s ease 1.1s both !important;
+}
+
+.hero-text .btn {
+    animation: fadeUp 1s ease 1.4s both !important;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shine {
+    from {
+        background-position: 0% center;
+    }
+    to {
+        background-position: 300% center;
+    }
+}
