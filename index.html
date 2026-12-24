@@ -225,5 +225,21 @@ function typeEffect() {
 
 typeEffect();
 </script>
+          <script>
+function openSkill(name) {
+    document.getElementById("popupTitle").textContent = name;
+    document.getElementById("skillPopup").style.display = "flex";
+}
+
+function closeSkill() {
+    document.getElementById("skillPopup").style.display = "none";
+}
+
+document.getElementById("skillPopup").addEventListener("click", function(e) {
+    if (e.target === this) {
+        closeSkill();
+    }
+});
+</script>
 </body>
 </html>
