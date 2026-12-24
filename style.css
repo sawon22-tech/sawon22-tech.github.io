@@ -608,3 +608,32 @@ footer {
         background-position: 300% center;
     }
 }
+/* PROFESSIONAL TYPING ANIMATION */
+
+.typing-line {
+    color: #d1d5db;
+    font-size: 22px;
+    margin: 18px 0;
+}
+
+#typing {
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.cursor {
+    color: #a78bfa;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .typing-line {
+        font-size: 18px;
+    }
+}
