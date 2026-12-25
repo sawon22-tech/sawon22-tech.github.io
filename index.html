@@ -574,36 +574,61 @@ document.addEventListener("keydown", function(e) {
 
 </script>
 
-/* =================================
-   LIVE BANGLADESH CLOCK
-================================= */
+
+/* =====================================
+   BANGLADESH LIVE CLOCK & CALENDAR
+   Timezone: Asia/Dhaka (UTC+6)
+===================================== */
+
+const BD_ZONE = "Asia/Dhaka";
 
 const clock = document.getElementById("liveClock");
 const ampm = document.getElementById("liveAmPm");
 const liveDate = document.getElementById("liveDate");
 
-const timeZone = "Asia/Dhaka";
+function getBDDate() {
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: BD_ZONE,
+        year: "numeric",
+        month: "numeric",
+        day: "numeric"
+    }).formatToParts(new Date());
+
+    const values = {};
+
+    parts.forEach(p => {
+        values[p.type] = Number(p.value);
+    });
+
+    return {
+        year: values.year,
+        month: values.month - 1,
+        day: values.day
+    };
+}
+
+/* BANGLADESH DIGITAL CLOCK */
 
 function updateClock() {
     const now = new Date();
 
     clock.textContent = new Intl.DateTimeFormat("en-GB", {
-        timeZone,
+        timeZone: BD_ZONE,
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
-        hour12: false
-    }).format(now);
+        hour12: true
+    }).format(now).replace(/\s?(am|pm)$/i, "");
 
     ampm.textContent = new Intl.DateTimeFormat("en-US", {
-        timeZone,
+        timeZone: BD_ZONE,
         hour: "numeric",
         hour12: true
     }).formatToParts(now)
-      .find(part => part.type === "dayPeriod").value;
+      .find(p => p.type === "dayPeriod").value.toUpperCase();
 
-    liveDate.textContent = new Intl.DateTimeFormat("en-US", {
-        timeZone,
+    liveDate.textContent = new Intl.DateTimeFormat("bn-BD", {
+        timeZone: BD_ZONE,
         weekday: "long",
         day: "numeric",
         month: "long",
@@ -615,47 +640,35 @@ updateClock();
 setInterval(updateClock, 1000);
 
 
-/* =================================
-   LIVE CALENDAR
-================================= */
+/* BANGLADESH CALENDAR */
 
 const monthTitle = document.getElementById("calendarMonth");
 const calendarDays = document.getElementById("calendarDays");
 
-const todayParts = new Intl.DateTimeFormat("en-US", {
-    timeZone,
-    year: "numeric",
-    month: "numeric",
-    day: "numeric"
-}).formatToParts(new Date());
+const banglaNumber = new Intl.NumberFormat("bn-BD");
 
-const todayValues = {};
-todayParts.forEach(part => {
-    todayValues[part.type] = Number(part.value);
-});
-
-const today = {
-    year: todayValues.year,
-    month: todayValues.month - 1,
-    day: todayValues.day
-};
-
-let viewYear = today.year;
-let viewMonth = today.month;
+let viewYear;
+let viewMonth;
 
 function renderCalendar() {
-    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    const today = getBDDate();
+
+    if (viewYear === undefined) {
+        viewYear = today.year;
+        viewMonth = today.month;
+    }
+
+    const firstDay = new Date(
+        viewYear, viewMonth, 1
+    ).getDay();
 
     const totalDays = new Date(
-        viewYear,
-        viewMonth + 1,
-        0
+        viewYear, viewMonth + 1, 0
     ).getDate();
 
     monthTitle.textContent = new Date(
-        viewYear,
-        viewMonth
-    ).toLocaleDateString("en-US", {
+        viewYear, viewMonth, 1
+    ).toLocaleDateString("bn-BD", {
         month: "long",
         year: "numeric"
     });
@@ -672,7 +685,7 @@ function renderCalendar() {
         const cell = document.createElement("div");
 
         cell.className = "calendar-day";
-        cell.textContent = day;
+        cell.textContent = banglaNumber.format(day);
 
         if (
             day === today.day &&
@@ -687,37 +700,41 @@ function renderCalendar() {
 }
 
 document.getElementById("prevMonth")
-    .addEventListener("click", () => {
-        viewMonth--;
+.addEventListener("click", () => {
+    viewMonth--;
 
-        if (viewMonth < 0) {
-            viewMonth = 11;
-            viewYear--;
-        }
+    if (viewMonth < 0) {
+        viewMonth = 11;
+        viewYear--;
+    }
 
-        renderCalendar();
-    });
+    renderCalendar();
+});
 
 document.getElementById("nextMonth")
-    .addEventListener("click", () => {
-        viewMonth++;
+.addEventListener("click", () => {
+    viewMonth++;
 
-        if (viewMonth > 11) {
-            viewMonth = 0;
-            viewYear++;
-        }
+    if (viewMonth > 11) {
+        viewMonth = 0;
+        viewYear++;
+    }
 
-        renderCalendar();
-    });
+    renderCalendar();
+});
 
 document.getElementById("todayButton")
-    .addEventListener("click", () => {
-        viewYear = today.year;
-        viewMonth = today.month;
-        renderCalendar();
-    });
+.addEventListener("click", () => {
+    const today = getBDDate();
+
+    viewYear = today.year;
+    viewMonth = today.month;
+
+    renderCalendar();
+});
 
 renderCalendar();
+
 
 </body>
 </html>
