@@ -423,3 +423,154 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 
             <i class="fa-brands fa-github"></i>
             GitHub
+
+        </a>
+
+        <a href="https://www.facebook.com/"
+        target="_blank" rel="noopener noreferrer" class="btn btn-explore">
+            <i class="fa-brands fa-facebook"></i>
+            Facebook
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© <span id="copyrightYear"></span> Sawon Baidya. All Rights Reserved.</p>
+    <a href="#home" class="back-to-top" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+</footer>
+
+<script>
+// Mobile navigation
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.innerHTML = isOpen
+            ? '<i class="fa-solid fa-xmark"></i>'
+            : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        });
+    });
+}
+
+// Typing animation
+const typingElement = document.getElementById('typing');
+if (typingElement) {
+    const words = ['Artificial Intelligence', 'Modern Technology', 'Web Development', 'Digital Innovation'];
+    let wordIndex = 0, charIndex = 0, deleting = false;
+    function typeWords() {
+        const word = words[wordIndex];
+        typingElement.textContent = word.slice(0, charIndex);
+        if (!deleting && charIndex < word.length) { charIndex++; setTimeout(typeWords, 95); }
+        else if (deleting && charIndex > 0) { charIndex--; setTimeout(typeWords, 45); }
+        else {
+            deleting = !deleting;
+            if (!deleting) wordIndex = (wordIndex + 1) % words.length;
+            setTimeout(typeWords, deleting ? 1100 : 250);
+        }
+    }
+    typeWords();
+}
+
+// Skill popup
+const skillPopup = document.getElementById('skillPopup');
+const popupTitle = document.getElementById('popupTitle');
+const popupMessage = document.getElementById('popupMessage');
+function openSkill(name) {
+    if (!skillPopup) return;
+    popupTitle.textContent = name;
+    popupMessage.textContent = 'This section highlights my knowledge and ongoing learning in ' + name + '.';
+    skillPopup.style.display = 'flex';
+}
+function closeSkill() { if (skillPopup) skillPopup.style.display = 'none'; }
+if (skillPopup) {
+    skillPopup.addEventListener('click', event => { if (event.target === skillPopup) closeSkill(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkill(); });
+}
+
+// Bangladesh live clock (UTC+6)
+const timeOptions = { timeZone: 'Asia/Dhaka' };
+const clockFormatter = new Intl.DateTimeFormat('en-GB', { ...timeOptions, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+const ampmFormatter = new Intl.DateTimeFormat('en-US', { ...timeOptions, hour: 'numeric', hour12: true });
+const dateFormatter = new Intl.DateTimeFormat('en-US', { ...timeOptions, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+function getDhakaNow() {
+    const parts = new Intl.DateTimeFormat('en-US', { ...timeOptions, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
+    const part = type => Number(parts.find(item => item.type === type).value);
+    return { year: part('year'), month: part('month') - 1, day: part('day') };
+}
+function updateClock() {
+    const now = new Date();
+    const clock = document.getElementById('liveClock');
+    const ampm = document.getElementById('liveAmPm');
+    const date = document.getElementById('liveDate');
+    if (clock) clock.textContent = clockFormatter.format(now);
+    if (ampm) ampm.textContent = ampmFormatter.format(now).split(' ').pop();
+    if (date) date.textContent = dateFormatter.format(now);
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// Calendar uses Bangladesh's current date; month navigation is independent.
+let visibleYear, visibleMonth;
+const todayBD = getDhakaNow();
+visibleYear = todayBD.year;
+visibleMonth = todayBD.month;
+const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+function renderCalendar() {
+    const monthTitle = document.getElementById('calendarMonth');
+    const daysContainer = document.getElementById('calendarDays');
+    if (!monthTitle || !daysContainer) return;
+    monthTitle.textContent = monthFormatter.format(new Date(Date.UTC(visibleYear, visibleMonth, 1)));
+    daysContainer.innerHTML = '';
+    const firstDay = new Date(Date.UTC(visibleYear, visibleMonth, 1)).getUTCDay();
+    const daysInMonth = new Date(Date.UTC(visibleYear, visibleMonth + 1, 0)).getUTCDate();
+    for (let i = 0; i < firstDay; i++) {
+        const blank = document.createElement('span');
+        blank.className = 'calendar-day empty';
+        blank.setAttribute('aria-hidden', 'true');
+        daysContainer.appendChild(blank);
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+        const cell = document.createElement('span');
+        cell.className = 'calendar-day';
+        cell.textContent = day;
+        if (visibleYear === todayBD.year && visibleMonth === todayBD.month && day === todayBD.day) {
+            cell.classList.add('today');
+            cell.setAttribute('aria-label', 'Today, ' + day);
+        }
+        daysContainer.appendChild(cell);
+    }
+}
+function changeMonth(amount) {
+    const date = new Date(Date.UTC(visibleYear, visibleMonth + amount, 1));
+    visibleYear = date.getUTCFullYear();
+    visibleMonth = date.getUTCMonth();
+    renderCalendar();
+}
+document.getElementById('prevMonth')?.addEventListener('click', () => changeMonth(-1));
+document.getElementById('nextMonth')?.addEventListener('click', () => changeMonth(1));
+document.getElementById('todayButton')?.addEventListener('click', () => {
+    const current = getDhakaNow();
+    visibleYear = current.year; visibleMonth = current.month; renderCalendar();
+});
+renderCalendar();
+
+// Footer year
+const yearElement = document.getElementById('copyrightYear');
+if (yearElement) yearElement.textContent = getDhakaNow().year;
+</script>
+
+</body>
+</html>
