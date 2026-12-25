@@ -1,41 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080b16">
-
     <meta name="description" content="Sawon Baidya - Personal Portfolio, Electrical and Electronic Engineering and AI Technology Enthusiast.">
-
-    <title>Sawon Baidya | AI & Technology Portfolio</title>
+    <title>Sawon Baidya | AI &amp; Technology Portfolio</title>
 
     <link rel="stylesheet" href="./style.css?v=8">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
-
 <body>
 
 <!-- FUTURISTIC BACKGROUND -->
-<div class="tech-background">
+<div class="tech-background" aria-hidden="true">
     <div class="tech-glow glow-orange"></div>
     <div class="tech-glow glow-blue"></div>
     <div class="tech-glow glow-purple"></div>
     <div class="tech-glow glow-pink"></div>
     <div class="tech-network"></div>
-
     <div class="binary-code">
         010101 010000 110101 010101
         101010 010101 110010 010101
     </div>
-
     <div class="tech-particles"></div>
 </div>
-
 
 <!-- HEADER -->
 <header>
@@ -46,8 +37,8 @@
             Sawon Baidya<span>.</span>
         </a>
 
-        <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation">
+        <button class="menu-toggle" id="menuToggle" type="button"
+        aria-label="Toggle navigation" aria-expanded="false">
             <i class="fa-solid fa-bars"></i>
         </button>
 
@@ -581,6 +572,22 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 </footer>
 
 <script>
+
+// Reliable section navigation (desktop and mobile).
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', event => {
+        const targetId = anchor.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', targetId);
+        }
+    });
+});
+
 // Mobile navigation
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
