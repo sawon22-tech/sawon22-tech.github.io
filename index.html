@@ -311,6 +311,69 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 
 </section>
 
+<!-- LIVE CLOCK & CALENDAR -->
+<section class="section live-section" id="live-time">
+
+    <div class="live-heading">
+        <span class="section-tag">REAL TIME</span>
+        <h2>Live Time & Calendar</h2>
+        <p>Stay connected with the present moment.</p>
+    </div>
+
+    <div class="live-grid">
+
+        <!-- DIGITAL CLOCK -->
+        <div class="live-card clock-card">
+            <div class="live-card-icon">◷</div>
+            <span class="live-label">DIGITAL CLOCK</span>
+
+            <div id="liveClock">00:00:00</div>
+
+            <div id="liveAmPm">AM</div>
+            <div id="liveDate">Loading date...</div>
+
+            <div class="timezone">
+                🌐 Bangladesh Standard Time (UTC+6)
+            </div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="live-card calendar-card">
+
+            <div class="calendar-top">
+                <div>
+                    <span class="live-label">LIVE CALENDAR</span>
+                    <h3 id="calendarMonth">Month 2026</h3>
+                </div>
+
+                <div class="calendar-buttons">
+                    <button id="prevMonth" aria-label="Previous month">‹</button>
+                    <button id="nextMonth" aria-label="Next month">›</button>
+                </div>
+            </div>
+
+            <div class="calendar-weekdays">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+            </div>
+
+            <div id="calendarDays" class="calendar-days"></div>
+
+            <div class="calendar-footer">
+                <span class="today-dot"></span>
+                Today
+                <button id="todayButton">Go to Today</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
 <!-- CONTACT SECTION -->
 <section id="contact" class="section contact-section">
 
