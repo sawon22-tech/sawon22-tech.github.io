@@ -1561,3 +1561,117 @@ button:focus-visible,
     }
 
 }
+
+/* =================================
+   HERO LEFT SIDE FINAL FIX
+================================= */
+
+.hero {
+    width: 100% !important;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 55px !important;
+    padding: 90px 8% !important;
+}
+
+.hero-text {
+    flex: 1 1 60% !important;
+    max-width: 700px !important;
+    min-width: 0;
+    text-align: left !important;
+}
+
+.hero-text h1 {
+    font-size: clamp(35px, 4vw, 60px) !important;
+    white-space: nowrap !important;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.hero-text .typing-line {
+    font-size: clamp(18px, 2vw, 26px);
+    line-height: 1.5;
+}
+
+.hero-text > p {
+    max-width: 600px;
+    line-height: 1.9;
+}
+
+.hero-buttons {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 12px !important;
+}
+
+.hero-buttons .btn {
+    white-space: nowrap;
+    padding: 14px 18px;
+}
+
+.hero-socials {
+    justify-content: flex-start !important;
+    gap: 18px;
+}
+
+.hero-image {
+    flex: 0 1 40% !important;
+    min-width: 300px;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) and (min-width: 851px) {
+    .hero {
+        gap: 25px !important;
+        padding: 80px 5% !important;
+    }
+
+    .hero-text h1 {
+        font-size: 42px !important;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .hero {
+        flex-direction: column-reverse !important;
+        padding: 70px 6% !important;
+        gap: 45px !important;
+    }
+
+    .hero-text {
+        width: 100%;
+        max-width: 100% !important;
+        text-align: center !important;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(30px, 7vw, 45px) !important;
+        white-space: normal !important;
+    }
+
+    .hero-buttons {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .hero-socials {
+        justify-content: center !important;
+    }
+
+    .hero-image {
+        min-width: 0;
+        width: 100%;
+    }
+}
