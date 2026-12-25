@@ -2304,36 +2304,37 @@ main {
     pointer-events: none !important;
 }
 
-/* FINAL PAGE SCROLL FIX */
-
-html,
-body {
-    width: 100%;
+/* Final layout and navigation safety fixes */
+html {
     min-height: 100%;
     height: auto;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
     min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 main {
-    display: block;
-    height: auto !important;
-    overflow: visible !important;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+section[id] {
+    scroll-margin-top: 100px;
 }
 
 .tech-background {
-    pointer-events: none !important;
+    pointer-events: none;
 }
 
-.hero {
-    overflow: visible !important;
-    height: auto !important;
-}
-
-section {
-    scroll-margin-top: 100px;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 }
