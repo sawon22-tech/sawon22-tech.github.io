@@ -5,190 +5,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b16">
 
-    <title>Sawon Baidya | Personal Portfolio</title>
+    <meta name="description" content="Sawon Baidya - Personal Portfolio, Electrical and Electronic Engineering and AI Technology Enthusiast.">
 
-<link rel="stylesheet" href="./style.css?v=5">
+    <title>Sawon Baidya | AI & Technology Portfolio</title>
+
+    <link rel="stylesheet" href="./style.css?v=6">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet"
     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
-<!-- FUTURISTIC TECHNOLOGY BACKGROUND -->
+<body>
+
+<!-- FUTURISTIC BACKGROUND -->
 <div class="tech-background">
     <div class="tech-glow glow-orange"></div>
     <div class="tech-glow glow-blue"></div>
     <div class="tech-glow glow-purple"></div>
     <div class="tech-glow glow-pink"></div>
-
     <div class="tech-network"></div>
 
     <div class="binary-code">
-        010101  010000  110101  010101
-        101010  010101  110010  010101
+        010101 010000 110101 010101
+        101010 010101 110010 010101
     </div>
 
     <div class="tech-particles"></div>
 </div>
 
-<body>
-
-<!-- HEADER & NAVBAR -->
+<!-- HEADER -->
 <header>
     <nav class="navbar">
 
-        <h2 class="logo">
+        <a href="#home" class="logo">
             <img src="sawon.jpg" alt="Sawon Baidya">
             Sawon Baidya<span>.</span>
-        </h2>
+        </a>
 
-        <ul>
+        <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul id="navLinks">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
     </nav>
 </header>
 
+<main>
 
-<!-- HOME SECTION -->
+<!-- HERO SECTION -->
 <section id="home" class="hero">
 
     <div class="hero-text">
 
+        <span class="hero-label">
+            <i class="fa-solid fa-circle"></i>
+            Welcome to my digital space
+        </span>
+
         <h3>Hello, I'm</h3>
 
-        <h1>SAWON BAIDYA</h1>
+        <h1>SAWON BAIDYA<span>.</span></h1>
 
-      <h2 class="typing-line">
-    I am a  <span id="typing"></span><span class="cursor">|</span>
-</h2>
+        <h2 class="typing-line">
+            Exploring <span id="typing"></span><span class="cursor">|</span>
+        </h2>
 
-        <p>Welcome to my personal portfolio website.</p>
+        <p>
+            An Electrical and Electronic Engineering graduate
+            with a strong interest in Artificial Intelligence,
+            computers and modern technology.
+        </p>
 
-        <a href="#contact" class="btn">Contact Me</a>
+        <div class="hero-buttons">
+
+            <a href="#contact" class="btn">
+                Contact Me <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="#about" class="btn btn-explore">
+                Explore Me <i class="fa-solid fa-compass"></i>
+            </a>
+
+        </div>
 
     </div>
 
     <div class="hero-image">
+        <div class="image-glow"></div>
         <img src="sawon.jpg" alt="Sawon Baidya">
     </div>
 
 </section>
 
-
 <!-- ABOUT SECTION -->
 <section id="about" class="section">
 
+    <span class="section-tag">INTRODUCTION</span>
+
     <h2>About Me</h2>
 
-    <p>
-        My name is Sawon Baidya. I am a fresher and
-        recently completed my Bachelor of Science in
-        Electrical and Electronic Engineering (EEE).
-        I am passionate about technology, computers,
-        and learning new skills. I am eager to start
-        my professional career and apply my knowledge
-        in a challenging environment.
-    </p>
+    <div class="about-content">
+
+        <p>
+            Hello! I'm Sawon Baidya. I have completed my
+            Bachelor of Science in Electrical and Electronic
+            Engineering (EEE) from AKMU, Dhaka.
+
+            I am interested in Artificial Intelligence,
+            emerging technologies and the digital world.
+
+            I enjoy exploring how technology works,
+            discovering new ideas and continuously
+            expanding my knowledge.
+        </p>
+
+        <div class="about-info">
+
+            <div class="info-item">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div>
+                    <h4>Education</h4>
+                    <p>BSc in Electrical & Electronic Engineering</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-microchip"></i>
+                <div>
+                    <h4>Main Interest</h4>
+                    <p>Artificial Intelligence & Technology</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Based In</h4>
+                    <p>Bangladesh</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
-<!-- SKILL DETAILS POPUP -->
-<div id="skillPopup" class="skill-popup">
-    <div class="popup-content">
-        <button class="close-popup" onclick="closeSkill()">×</button>
 
-        <div class="popup-icon">🚀</div>
+<!-- SKILL POPUP -->
+<div id="skillPopup" class="skill-popup"
+role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+
+    <div class="popup-content">
+
+        <button class="close-popup" onclick="closeSkill()"
+        aria-label="Close popup">&times;</button>
+
+        <div class="popup-icon">
+            <i class="fa-solid fa-microchip"></i>
+        </div>
 
         <h2 id="popupTitle">Skill Details</h2>
 
-        <p id="popupMessage">
-            This section is currently updating.
-        </p>
+        <p id="popupMessage"></p>
 
-        <span class="coming-soon">Coming Soon...</span>
+        <span class="coming-soon">Always Learning & Exploring</span>
+
     </div>
+
 </div>
 
-<!-- PROFESSIONAL SKILLS SECTION -->
+<!-- SKILLS SECTION -->
 <section id="skills" class="section skills-section">
+
+    <span class="section-tag">WHAT I KNOW</span>
 
     <h2>My Skills & Expertise</h2>
 
     <p class="skills-intro">
-        My academic knowledge and technical skills in Electrical & Electronic Engineering and Computer Technology.
+        My academic background, technical knowledge
+        and areas of interest.
     </p>
 
     <div class="professional-skills">
 
-        <div class="skill-card" onclick="openSkill('Electrical Engineering')">
+        <div class="skill-card"
+        onclick="openSkill('Electrical Engineering')">
+
             <div class="skill-icon">⚡</div>
             <h3>Electrical Engineering</h3>
-            <p>Basic Electrical Concepts, Electrical Machines & Power Systems.</p>
+            <p>Electrical fundamentals, machines and power systems.</p>
+
         </div>
 
-        <div class="skill-card" onclick="openSkill('Electronic Components & Basic Circuit Knowledge')">
+        <div class="skill-card"
+        onclick="openSkill('Electronics & Circuits')">
+
             <div class="skill-icon">🔌</div>
             <h3>Electronics & Circuits</h3>
-            <p>Electronic Components, Basic Circuit Analysis & Fundamentals.</p>
+            <p>Electronic components and basic circuit concepts.</p>
+
         </div>
 
-        <div class="skill-card" onclick="openSkill('Computer Operation, Internet & Email Communication')">
+        <div class="skill-card"
+        onclick="openSkill('Artificial Intelligence')">
+
+            <div class="skill-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Exploring AI technologies and their applications.</p>
+
+        </div>
+
+        <div class="skill-card"
+        onclick="openSkill('Computer Skills')">
+
             <div class="skill-icon">💻</div>
             <h3>Computer Skills</h3>
-            <p>Computer Operation, Internet Browsing & Email Communication.</p>
+            <p>Computer operation, internet and digital tools.</p>
+
         </div>
 
-        <div class="skill-card" onclick="openSkill('MS Word, Excel & PowerPoint')">
-            <div class="skill-icon">📊</div>
-            <h3>Microsoft Office</h3>
-            <p>MS Word, Excel & PowerPoint.</p>
-        </div>
+        <div class="skill-card"
+        onclick="openSkill('Web Development')">
 
-        <div class="skill-card" onclick="openSkill('HTML & CSS Fundamentals')">
             <div class="skill-icon">🌐</div>
             <h3>Web Development</h3>
-            <p>HTML & CSS Fundamentals.</p>
+            <p>HTML, CSS and personal website development.</p>
+
         </div>
 
-        <div class="skill-card" onclick="openSkill('Technical Learning')">
-            <div class="skill-icon">🚀</div>
-            <h3>Technical Learning</h3>
-            <p>Passionate about learning new technologies and developing technical skills.</p>
+        <div class="skill-card"
+        onclick="openSkill('Microsoft Office')">
+
+            <div class="skill-icon">📊</div>
+            <h3>Microsoft Office</h3>
+            <p>MS Word, Excel and PowerPoint.</p>
+
         </div>
 
     </div>
+
 </section>
 
+<!-- PROJECTS SECTION -->
+<section id="projects" class="section">
 
+    <span class="section-tag">MY WORK</span>
+
+    <h2>Explore My Projects</h2>
+
+    <p class="skills-intro">
+        A space for my digital creations and technology experiments.
+    </p>
+
+    <div class="professional-skills">
+
+        <div class="skill-card project-card">
+
+            <div class="skill-icon">
+                <i class="fa-solid fa-globe"></i>
+            </div>
+
+            <h3>Personal Portfolio</h3>
+
+            <p>
+                My personal website built with HTML and CSS.
+            </p>
+
+            <a href="https://hasawon22-tech.github.io"
+            target="_blank" rel="noopener noreferrer">
+                Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+        </div>
+
+        <div class="skill-card project-card">
+
+            <div class="skill-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <h3>AI Exploration</h3>
+
+            <p>
+                Exploring artificial intelligence and emerging technologies.
+            </p>
+
+            <span class="coming-soon">More Coming Soon</span>
+
+        </div>
+
+    </div>
+
+</section>
 
 <!-- CONTACT SECTION -->
-<
-<div class="hero-buttons">
-    <a href="#contact" class="btn">Contact Me</a>
+<section id="contact" class="section contact-section">
 
-    <a href="#about" class="btn btn-explore">
-        Explore Me <i class="fa-solid fa-arrow-right"></i>
-    </a>
-</div>
+    <span class="section-tag">GET IN TOUCH</span>
 
+    <h2>Let's Connect</h2>
+
+    <p>
+        Interested in technology or have something to discuss?
+        Feel free to connect with me.
+    </p>
+
+    <div class="contact-buttons">
+
+        <!-- Replace the email address with your real email -->
+        <a href="mailto:your-email@example.com" class="btn">
+            <i class="fa-solid fa-envelope"></i>
+            Email Me
+        </a>
+
+        <a href="https://github.com/hasawon22-tech"
+        target="_blank" rel="noopener noreferrer"
+        class="btn btn-explore">
+
+            <i class="fa-brands fa-github"></i>
+            GitHub Profile
+
+        </a>
+
+    </div>
+
+</section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
-    <p>© 2026 Sawon Baidya. All Rights Reserved.</p>
+
+    <p>
+        © 2026 Sawon Baidya. All Rights Reserved.
+    </p>
+
+    <a href="#home" class="back-to-top"
+    aria-label="Back to top">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+    </a>
+
 </footer>
+
+<!-- JAVASCRIPT -->
 <script>
+
+// TYPING ANIMATION
+
 const words = [
-    "Computer Enthusiast",
-    "Web Designer",
-    "Technology Lover",
-    "Future Developer"
+    "Artificial Intelligence",
+    "Modern Technology",
+    "Computer Science",
+    "Digital Innovation"
 ];
 
 let wordIndex = 0;
@@ -196,48 +379,137 @@ let charIndex = 0;
 let deleting = false;
 
 function typeEffect() {
+
     const typing = document.getElementById("typing");
     const currentWord = words[wordIndex];
 
     if (!deleting) {
-        typing.textContent = currentWord.substring(0, charIndex + 1);
+
+        typing.textContent =
+        currentWord.substring(0, charIndex + 1);
+
         charIndex++;
 
         if (charIndex === currentWord.length) {
+
             deleting = true;
             setTimeout(typeEffect, 1500);
             return;
+
         }
+
     } else {
-        typing.textContent = currentWord.substring(0, charIndex - 1);
+
+        typing.textContent =
+        currentWord.substring(0, charIndex - 1);
+
         charIndex--;
 
         if (charIndex === 0) {
+
             deleting = false;
             wordIndex = (wordIndex + 1) % words.length;
+
         }
+
     }
 
-    setTimeout(typeEffect, deleting ? 60 : 110);
+    setTimeout(typeEffect, deleting ? 50 : 100);
+
 }
 
 typeEffect();
-</script>
-          <script>
+
+
+// SKILL POPUP
+
+const skillDescriptions = {
+
+    "Electrical Engineering":
+    "Academic knowledge of electrical engineering fundamentals, electrical machines and power systems.",
+
+    "Electronics & Circuits":
+    "Knowledge of electronic components, circuit fundamentals and basic electronic concepts.",
+
+    "Artificial Intelligence":
+    "Exploring artificial intelligence, AI tools, applications and emerging developments.",
+
+    "Computer Skills":
+    "Computer operation, internet browsing and digital communication.",
+
+    "Web Development":
+    "Exploring website development using HTML, CSS and modern web technologies.",
+
+    "Microsoft Office":
+    "Working with Microsoft Word, Excel and PowerPoint."
+};
+
 function openSkill(name) {
+
     document.getElementById("popupTitle").textContent = name;
+
+    document.getElementById("popupMessage").textContent =
+    skillDescriptions[name] || "More information coming soon.";
+
     document.getElementById("skillPopup").style.display = "flex";
+
 }
 
 function closeSkill() {
+
     document.getElementById("skillPopup").style.display = "none";
+
 }
 
-document.getElementById("skillPopup").addEventListener("click", function(e) {
+
+// CLOSE POPUP WHEN CLICKING OUTSIDE
+
+document.getElementById("skillPopup")
+.addEventListener("click", function(e) {
+
     if (e.target === this) {
         closeSkill();
     }
+
 });
+
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("active");
+
+});
+
+
+// CLOSE MOBILE MENU AFTER CLICKING A LINK
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+    });
+
+});
+
+
+// CLOSE POPUP WITH ESCAPE KEY
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        closeSkill();
+    }
+
+});
+
 </script>
+
 </body>
 </html>
