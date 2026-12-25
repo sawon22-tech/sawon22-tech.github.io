@@ -575,6 +575,8 @@ document.addEventListener("keydown", function(e) {
 </script>
 
 
+
+<script>
 document.addEventListener("DOMContentLoaded", function () {
 
     const clock = document.getElementById("liveClock");
@@ -586,11 +588,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const zone = "Asia/Dhaka";
 
-    if (!clock || !ampm || !date || !monthTitle || !calendarDays) {
-        console.error("Clock/Calendar HTML element missing!");
-        return;
-    }
-
     function getParts() {
         const parts = new Intl.DateTimeFormat("en-US", {
             timeZone: zone,
@@ -600,22 +597,41 @@ document.addEventListener("DOMContentLoaded", function () {
         }).formatToParts(new Date());
 
         const result = {};
-        parts.forEach(p => result[p.type] = Number(p.value));
+
+        parts.forEach(p => {
+            result[p.type] = Number(p.value);
+        });
+
         return result;
     }
 
+    // LIVE DIGITAL CLOCK
     function updateClock() {
+
         const now = new Date();
 
-        clock.textContent = new Intl.DateTimeFormat("en-US", {
+        const time = new Intl.DateTimeFormat("en-US", {
             timeZone: zone,
             hour: "2-digit",
             minute: "2-digit",
             second: "2-digit",
             hour12: true
-        }).format(now);
+        }).formatToParts(now);
 
-        ampm.textContent = "BANGLADESH TIME";
+        let hour = "";
+        let minute = "";
+        let second = "";
+        let period = "";
+
+        time.forEach(p => {
+            if (p.type === "hour") hour = p.value;
+            if (p.type === "minute") minute = p.value;
+            if (p.type === "second") second = p.value;
+            if (p.type === "dayPeriod") period = p.value;
+        });
+
+        clock.textContent = `${hour}:${minute}:${second}`;
+        ampm.textContent = period.toUpperCase() + " | BANGLADESH TIME";
 
         date.textContent = new Intl.DateTimeFormat("bn-BD", {
             timeZone: zone,
@@ -626,37 +642,44 @@ document.addEventListener("DOMContentLoaded", function () {
         }).format(now);
     }
 
-    let year, month;
+    // LIVE CALENDAR
+    let today = getParts();
+
+    let year = today.year;
+    let month = today.month - 1;
 
     function renderCalendar() {
-        const today = getParts();
 
-        if (year === undefined) {
-            year = today.year;
-            month = today.month - 1;
-        }
+        today = getParts();
 
-        monthTitle.textContent = new Date(year, month, 1)
-            .toLocaleDateString("bn-BD", {
+        monthTitle.textContent =
+            new Date(year, month, 1).toLocaleDateString("bn-BD", {
                 month: "long",
                 year: "numeric"
             });
 
         calendarDays.innerHTML = "";
 
-        const first = new Date(year, month, 1).getDay();
-        const total = new Date(year, month + 1, 0).getDate();
+        const firstDay = new Date(year, month, 1).getDay();
 
-        for (let i = 0; i < first; i++) {
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+
             const empty = document.createElement("div");
             empty.className = "calendar-day empty";
+
             calendarDays.appendChild(empty);
         }
 
-        for (let d = 1; d <= total; d++) {
+        for (let d = 1; d <= totalDays; d++) {
+
             const cell = document.createElement("div");
+
             cell.className = "calendar-day";
-            cell.textContent = new Intl.NumberFormat("bn-BD").format(d);
+
+            cell.textContent =
+                new Intl.NumberFormat("bn-BD").format(d);
 
             if (
                 d === today.day &&
@@ -670,36 +693,54 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
+    // PREVIOUS MONTH
     document.getElementById("prevMonth").onclick = function () {
+
         month--;
+
         if (month < 0) {
             month = 11;
             year--;
         }
+
         renderCalendar();
     };
 
+    // NEXT MONTH
     document.getElementById("nextMonth").onclick = function () {
+
         month++;
+
         if (month > 11) {
             month = 0;
             year++;
         }
+
         renderCalendar();
     };
 
+    // GO TO TODAY
     document.getElementById("todayButton").onclick = function () {
+
         const t = getParts();
+
         year = t.year;
         month = t.month - 1;
+
         renderCalendar();
     };
 
+    // INITIALIZE
     updateClock();
     renderCalendar();
+
+    // UPDATE EVERY SECOND
     setInterval(updateClock, 1000);
 
 });
+</script>
+</body>
+</html>
 
 
 </body>
