@@ -855,3 +855,201 @@ section.skills-section .skill-card p {
     }
 }
 
+/* =================================
+   FUTURISTIC AI TECHNOLOGY BACKGROUND
+================================= */
+
+body {
+    background: #030b27;
+    position: relative;
+}
+
+/* Background Layer */
+.tech-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07152f 0%,
+            #063c83 35%,
+            #10145b 70%,
+            #250b49 100%
+        );
+}
+
+/* Glowing Light Effects */
+.tech-glow {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.65;
+    animation: glowMove 10s ease-in-out infinite alternate;
+}
+
+.glow-orange {
+    background: #ff593e;
+    top: -200px;
+    left: -100px;
+}
+
+.glow-blue {
+    background: #008cff;
+    top: 15%;
+    left: 35%;
+}
+
+.glow-purple {
+    background: #652cff;
+    bottom: -200px;
+    left: 10%;
+}
+
+.glow-pink {
+    background: #ff00a8;
+    right: -150px;
+    top: 20%;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(60px, 40px) scale(1.2);
+    }
+}
+
+/* Digital Network */
+.tech-network {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(
+            circle,
+            #ffffff 1.5px,
+            transparent 2px
+        ),
+        linear-gradient(
+            35deg,
+            transparent 49.5%,
+            rgba(0, 180, 255, 0.6) 50%,
+            transparent 50.5%
+        ),
+        linear-gradient(
+            145deg,
+            transparent 49.5%,
+            rgba(0, 180, 255, 0.5) 50%,
+            transparent 50.5%
+        );
+
+    background-size:
+        75px 70px,
+        130px 110px,
+        150px 130px;
+
+    opacity: 0.45;
+
+    animation: networkMove 20s linear infinite;
+}
+
+@keyframes networkMove {
+    from {
+        background-position: 0 0, 0 0, 0 0;
+    }
+
+    to {
+        background-position: 75px 70px, 130px 110px, 150px 130px;
+    }
+}
+
+/* Binary Code */
+.binary-code {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    color: #62eaff;
+    font-size: 22px;
+    line-height: 3;
+    letter-spacing: 12px;
+    opacity: 0.18;
+    text-align: center;
+    text-shadow: 0 0 15px #00d9ff;
+    overflow: hidden;
+}
+
+/* Particle Effect */
+.tech-particles {
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        radial-gradient(circle, white 1px, transparent 2px),
+        radial-gradient(circle, #00eaff 2px, transparent 4px);
+
+    background-size: 90px 90px, 140px 140px;
+    background-position: 0 0, 40px 60px;
+
+    opacity: 0.35;
+
+    animation: particleMove 18s linear infinite;
+}
+
+@keyframes particleMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+/* Keep Website Content Above Background */
+body > header,
+body > section,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Skill Popup Above Everything */
+.skill-popup {
+    z-index: 9999;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    .tech-glow {
+        width: 250px;
+        height: 250px;
+        filter: blur(85px);
+    }
+
+    .binary-code {
+        font-size: 13px;
+        letter-spacing: 5px;
+    }
+
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .tech-glow,
+    .tech-network,
+    .tech-particles {
+        animation: none;
+    }
+}
+
