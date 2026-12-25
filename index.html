@@ -8,41 +8,46 @@
 
     <meta name="description" content="Sawon Baidya - Personal Portfolio, Electrical and Electronic Engineering and AI Technology Enthusiast.">
 
-    <title>Sawon Baidya | AI &amp; Technology Portfolio</title>
+    <title>Sawon Baidya | AI & Technology Portfolio</title>
 
-    <link rel="stylesheet" href="./style.css?v=8">
+    <link rel="stylesheet" href="./style.css?v=7">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
 <!-- FUTURISTIC BACKGROUND -->
-<div class="tech-background" aria-hidden="true">
+<div class="tech-background">
     <div class="tech-glow glow-orange"></div>
     <div class="tech-glow glow-blue"></div>
     <div class="tech-glow glow-purple"></div>
     <div class="tech-glow glow-pink"></div>
     <div class="tech-network"></div>
 
+    <div class="binary-code">
+        010101 010000 110101 010101
+        101010 010101 110010 010101
+    </div>
 
     <div class="tech-particles"></div>
 </div>
 
 <!-- HEADER -->
 <header>
-    <nav class="navbar" aria-label="Primary navigation">
+    <nav class="navbar">
 
         <a href="#home" class="logo">
             <img src="sawon.jpg" alt="Sawon Baidya">
             Sawon Baidya<span>.</span>
         </a>
 
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation">
             <i class="fa-solid fa-bars"></i>
         </button>
 
@@ -75,7 +80,7 @@
         <h1>SAWON BAIDYA<span>.</span></h1>
 
         <h2 class="typing-line">
-            Exploring <span id="typing"></span><span class="cursor" aria-hidden="true">|</span>
+            Exploring <span id="typing"></span><span class="cursor">|</span>
         </h2>
 
         <p>
@@ -118,11 +123,10 @@
             Hello! I'm Sawon Baidya. I have completed my
             Bachelor of Science in Electrical and Electronic
             Engineering (EEE) from AKMU, Dhaka.
-        </p>
 
-        <p>
             I am interested in Artificial Intelligence,
             emerging technologies and the digital world.
+
             I enjoy exploring how technology works,
             discovering new ideas and continuously
             expanding my knowledge.
@@ -134,7 +138,7 @@
                 <i class="fa-solid fa-graduation-cap"></i>
                 <div>
                     <h4>Education</h4>
-                    <p>BSc in Electrical &amp; Electronic Engineering</p>
+                    <p>BSc in Electrical & Electronic Engineering</p>
                 </div>
             </div>
 
@@ -142,7 +146,7 @@
                 <i class="fa-solid fa-microchip"></i>
                 <div>
                     <h4>Main Interest</h4>
-                    <p>Artificial Intelligence &amp; Technology</p>
+                    <p>Artificial Intelligence & Technology</p>
                 </div>
             </div>
 
@@ -161,11 +165,13 @@
 </section>
 
 <!-- SKILL POPUP -->
-<div id="skillPopup" class="skill-popup" role="dialog" aria-modal="true" aria-labelledby="popupTitle" hidden>
+<div id="skillPopup" class="skill-popup"
+role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 
     <div class="popup-content">
 
-        <button type="button" class="close-popup" id="closeSkillBtn" aria-label="Close popup">&times;</button>
+        <button class="close-popup" onclick="closeSkill()"
+        aria-label="Close popup">&times;</button>
 
         <div class="popup-icon">
             <i class="fa-solid fa-microchip"></i>
@@ -175,7 +181,7 @@
 
         <p id="popupMessage"></p>
 
-        <span class="coming-soon">Always Learning &amp; Exploring</span>
+        <span class="coming-soon">Always Learning & Exploring</span>
 
     </div>
 
@@ -186,7 +192,7 @@
 
     <span class="section-tag">WHAT I KNOW</span>
 
-    <h2>My Skills &amp; Expertise</h2>
+    <h2>My Skills & Expertise</h2>
 
     <p class="skills-intro">
         My academic background, technical knowledge
@@ -195,41 +201,59 @@
 
     <div class="professional-skills">
 
-        <button type="button" class="skill-card" data-skill="Electrical Engineering">
+        <div class="skill-card"
+        onclick="openSkill('Electrical Engineering')">
+
             <div class="skill-icon">⚡</div>
             <h3>Electrical Engineering</h3>
             <p>Electrical fundamentals, machines and power systems.</p>
-        </button>
 
-        <button type="button" class="skill-card" data-skill="Electronics & Circuits">
+        </div>
+
+        <div class="skill-card"
+        onclick="openSkill('Electronics & Circuits')">
+
             <div class="skill-icon">🔌</div>
-            <h3>Electronics &amp; Circuits</h3>
+            <h3>Electronics & Circuits</h3>
             <p>Electronic components and basic circuit concepts.</p>
-        </button>
 
-        <button type="button" class="skill-card" data-skill="Artificial Intelligence">
+        </div>
+
+        <div class="skill-card"
+        onclick="openSkill('Artificial Intelligence')">
+
             <div class="skill-icon">🤖</div>
             <h3>Artificial Intelligence</h3>
             <p>Exploring AI technologies and their applications.</p>
-        </button>
 
-        <button type="button" class="skill-card" data-skill="Computer Skills">
+        </div>
+
+        <div class="skill-card"
+        onclick="openSkill('Computer Skills')">
+
             <div class="skill-icon">💻</div>
             <h3>Computer Skills</h3>
             <p>Computer operation, internet and digital tools.</p>
-        </button>
 
-        <button type="button" class="skill-card" data-skill="Web Development">
+        </div>
+
+        <div class="skill-card"
+        onclick="openSkill('Web Development')">
+
             <div class="skill-icon">🌐</div>
             <h3>Web Development</h3>
             <p>HTML, CSS and personal website development.</p>
-        </button>
 
-        <button type="button" class="skill-card" data-skill="Microsoft Office">
+        </div>
+
+        <div class="skill-card"
+        onclick="openSkill('Microsoft Office')">
+
             <div class="skill-icon">📊</div>
             <h3>Microsoft Office</h3>
             <p>MS Word, Excel and PowerPoint.</p>
-        </button>
+
+        </div>
 
     </div>
 
@@ -249,24 +273,39 @@
     <div class="professional-skills">
 
         <div class="skill-card project-card">
+
             <div class="skill-icon">
                 <i class="fa-solid fa-globe"></i>
             </div>
+
             <h3>Personal Portfolio</h3>
-            <p>My personal website built with HTML and CSS.</p>
-            <a href="https://sawon22-tech.github.io" target="_blank" rel="noopener noreferrer">
+
+            <p>
+                My personal website built with HTML and CSS.
+            </p>
+
+            <a href="https://sawon22-tech.github.io"
+            target="_blank" rel="noopener noreferrer">
                 Visit Website
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
+
         </div>
 
         <div class="skill-card project-card">
+
             <div class="skill-icon">
                 <i class="fa-solid fa-brain"></i>
             </div>
+
             <h3>AI Exploration</h3>
-            <p>Exploring artificial intelligence and emerging technologies.</p>
+
+            <p>
+                Exploring artificial intelligence and emerging technologies.
+            </p>
+
             <span class="coming-soon">More Coming Soon</span>
+
         </div>
 
     </div>
@@ -277,36 +316,56 @@
 <section class="section live-section" id="live-time">
 
     <div class="live-heading">
+
         <span class="section-tag">REAL TIME</span>
-        <h2>Live Time &amp; Calendar</h2>
+
+        <h2>Live Time & Calendar</h2>
+
         <p>Stay connected with the present moment.</p>
+
     </div>
 
     <div class="live-grid">
 
         <!-- DIGITAL CLOCK -->
         <div class="live-card clock-card">
+
             <div class="live-card-icon">◷</div>
+
             <span class="live-label">DIGITAL CLOCK</span>
+
             <div id="liveClock">00:00:00</div>
+
             <div id="liveAmPm">AM</div>
+
             <div id="liveDate">Loading date...</div>
+
             <div class="timezone">
                 🌐 Bangladesh Standard Time (UTC+6)
             </div>
+
         </div>
 
         <!-- CALENDAR -->
         <div class="live-card calendar-card">
+
             <div class="calendar-top">
+
                 <div>
                     <span class="live-label">LIVE CALENDAR</span>
                     <h3 id="calendarMonth">Loading...</h3>
                 </div>
+
                 <div class="calendar-buttons">
-                    <button type="button" id="prevMonth" aria-label="Previous month">‹</button>
-                    <button type="button" id="nextMonth" aria-label="Next month">›</button>
+
+                    <button id="prevMonth"
+                    aria-label="Previous month">‹</button>
+
+                    <button id="nextMonth"
+                    aria-label="Next month">›</button>
+
                 </div>
+
             </div>
 
             <div class="calendar-weekdays">
@@ -322,10 +381,15 @@
             <div id="calendarDays" class="calendar-days"></div>
 
             <div class="calendar-footer">
+
                 <span class="today-dot"></span>
+
                 Today
-                <button type="button" id="todayButton">Go to Today</button>
+
+                <button id="todayButton">Go to Today</button>
+
             </div>
+
         </div>
 
     </div>
@@ -347,269 +411,15 @@
     <div class="contact-buttons">
 
         <a href="mailto:sawonbaidya87@gmail.com" class="btn">
+
             <i class="fa-solid fa-envelope"></i>
             Email Me
+
         </a>
 
-        <a href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer" class="btn btn-explore">
+        <a href="https://github.com/sawon22-tech"
+        target="_blank" rel="noopener noreferrer"
+        class="btn btn-explore">
+
             <i class="fa-brands fa-github"></i>
-            GitHub Profile
-        </a>
-
-    </div>
-
-</section>
-
-</main>
-
-<!-- FOOTER -->
-<footer>
-    <p>
-        © <span id="footerYear">2026</span>
-        Sawon Baidya. All Rights Reserved.
-    </p>
-
-    <a href="#home" class="back-to-top" aria-label="Back to top">
-        <i class="fa-solid fa-arrow-up"></i>
-    </a>
-</footer>
-
-<script>
-// 1. TYPING ANIMATION
-const words = [
-    "Artificial Intelligence",
-    "Modern Technology",
-    "Computer Science",
-    "Digital Innovation"
-];
-
-let wordIndex = 0;
-let charIndex = 0;
-let deleting = false;
-
-function typeEffect() {
-    const typing = document.getElementById("typing");
-    if (!typing) return;
-
-    const currentWord = words[wordIndex];
-
-    if (!deleting) {
-        typing.textContent = currentWord.slice(0, charIndex + 1);
-        charIndex++;
-        if (charIndex === currentWord.length) {
-            deleting = true;
-            setTimeout(typeEffect, 1500);
-            return;
-        }
-    } else {
-        typing.textContent = currentWord.slice(0, charIndex - 1);
-        charIndex--;
-        if (charIndex === 0) {
-            deleting = false;
-            wordIndex = (wordIndex + 1) % words.length;
-        }
-    }
-
-    setTimeout(typeEffect, deleting ? 50 : 100);
-}
-typeEffect();
-
-// 2. SKILL POPUP
-const skillDescriptions = {
-    "Electrical Engineering": "Academic knowledge of electrical engineering fundamentals, electrical machines and power systems.",
-    "Electronics & Circuits": "Knowledge of electronic components, circuit fundamentals and basic electronic concepts.",
-    "Artificial Intelligence": "Exploring AI technologies and their applications.",
-    "Computer Skills": "Computer operation, internet browsing and digital communication.",
-    "Web Development": "Exploring website development using HTML, CSS and modern web technologies.",
-    "Microsoft Office": "Working with Microsoft Word, Excel and PowerPoint."
-};
-
-const skillPopup = document.getElementById("skillPopup");
-const popupTitle = document.getElementById("popupTitle");
-const popupMessage = document.getElementById("popupMessage");
-const closeSkillBtn = document.getElementById("closeSkillBtn");
-
-function openSkill(name) {
-    if (!skillPopup || !popupTitle || !popupMessage) return;
-    popupTitle.textContent = name;
-    popupMessage.textContent = skillDescriptions[name] || "More information coming soon.";
-    skillPopup.hidden = false;
-    skillPopup.style.display = "flex";
-}
-
-function closeSkill() {
-    if (!skillPopup) return;
-    skillPopup.hidden = true;
-    skillPopup.style.display = "none";
-}
-
-document.querySelectorAll(".skill-card[data-skill]").forEach((card) => {
-    card.addEventListener("click", () => openSkill(card.dataset.skill));
-});
-
-if (closeSkillBtn) {
-    closeSkillBtn.addEventListener("click", closeSkill);
-}
-
-if (skillPopup) {
-    skillPopup.addEventListener("click", (e) => {
-        if (e.target === skillPopup) closeSkill();
-    });
-}
-
-// 3. MOBILE NAVIGATION
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("active");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navLinks.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-            navLinks.classList.remove("active");
-            menuToggle.setAttribute("aria-expanded", "false");
-        });
-    });
-}
-
-// 4. ESCAPE KEY
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeSkill();
-});
-
-// 5. BANGLADESH LIVE CLOCK
-const TIME_ZONE = "Asia/Dhaka";
-
-function getBangladeshDate() {
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: TIME_ZONE,
-        year: "numeric",
-        month: "numeric",
-        day: "numeric"
-    }).formatToParts(new Date());
-
-    const result = {};
-    parts.forEach((part) => {
-        result[part.type] = Number(part.value);
-    });
-    return result;
-}
-
-function updateBangladeshClock() {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: TIME_ZONE,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-    }).formatToParts(now);
-
-    const time = {};
-    parts.forEach((part) => {
-        time[part.type] = part.value;
-    });
-
-    const clockEl = document.getElementById("liveClock");
-    const amPmEl = document.getElementById("liveAmPm");
-    const dateEl = document.getElementById("liveDate");
-
-    if (clockEl) clockEl.textContent = `${time.hour}:${time.minute}:${time.second}`;
-    if (amPmEl) amPmEl.textContent = time.dayPeriod || "";
-    if (dateEl) {
-        dateEl.textContent = new Intl.DateTimeFormat("bn-BD", {
-            timeZone: TIME_ZONE,
-            weekday: "long",
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        }).format(now);
-    }
-}
-
-function updateFooterYear() {
-    const yearEl = document.getElementById("footerYear");
-    if (yearEl) yearEl.textContent = String(getBangladeshDate().year);
-}
-
-// 6. LIVE CALENDAR
-let calendarYear;
-let calendarMonth;
-
-function renderCalendar() {
-    const today = getBangladeshDate();
-    if (calendarYear === undefined) {
-        calendarYear = today.year;
-        calendarMonth = today.month - 1;
-    }
-
-    const monthTitle = document.getElementById("calendarMonth");
-    const calendarDays = document.getElementById("calendarDays");
-    if (!monthTitle || !calendarDays) return;
-
-    monthTitle.textContent = new Intl.DateTimeFormat("bn-BD", {
-        timeZone: "UTC",
-        month: "long",
-        year: "numeric"
-    }).format(new Date(Date.UTC(calendarYear, calendarMonth, 1)));
-
-    calendarDays.innerHTML = "";
-
-    const firstDay = new Date(Date.UTC(calendarYear, calendarMonth, 1)).getUTCDay();
-    const totalDays = new Date(Date.UTC(calendarYear, calendarMonth + 1, 0)).getUTCDate();
-
-    for (let i = 0; i < firstDay; i++) {
-        const empty = document.createElement("div");
-        empty.className = "calendar-day empty";
-        calendarDays.appendChild(empty);
-    }
-
-    for (let day = 1; day <= totalDays; day++) {
-        const cell = document.createElement("div");
-        cell.className = "calendar-day";
-        cell.textContent = new Intl.NumberFormat("bn-BD").format(day);
-
-        if (day === today.day && calendarMonth === today.month - 1 && calendarYear === today.year) {
-            cell.classList.add("today");
-        }
-        calendarDays.appendChild(cell);
-    }
-}
-
-document.getElementById("prevMonth")?.addEventListener("click", () => {
-    calendarMonth--;
-    if (calendarMonth < 0) {
-        calendarMonth = 11;
-        calendarYear--;
-    }
-    renderCalendar();
-});
-
-document.getElementById("nextMonth")?.addEventListener("click", () => {
-    calendarMonth++;
-    if (calendarMonth > 11) {
-        calendarMonth = 0;
-        calendarYear++;
-    }
-    renderCalendar();
-});
-
-document.getElementById("todayButton")?.addEventListener("click", () => {
-    const today = getBangladeshDate();
-    calendarYear = today.year;
-    calendarMonth = today.month - 1;
-    renderCalendar();
-});
-
-// 7. INITIALIZE
-updateFooterYear();
-updateBangladeshClock();
-renderCalendar();
-setInterval(updateBangladeshClock, 1000);
-</script>
-
-</body>
-</html>
+            GitHub
