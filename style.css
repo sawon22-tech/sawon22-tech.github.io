@@ -1401,3 +1401,76 @@ button:focus-visible,
     }
 
 }
+
+/* FIX FLOATING TECHNOLOGY BADGES */
+
+.hero-image {
+    position: relative;
+    overflow: visible;
+}
+
+.floating-tech {
+    position: absolute;
+    z-index: 5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    white-space: nowrap;
+    width: max-content;
+
+    padding: 13px 19px;
+    border-radius: 12px;
+
+    background: rgba(13, 20, 37, 0.95);
+    border: 1px solid rgba(0, 229, 255, 0.5);
+
+    color: #00e5ff;
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow: 0 5px 25px rgba(0, 229, 255, 0.15);
+    backdrop-filter: blur(12px);
+
+    animation: floatTech 3s ease-in-out infinite;
+}
+
+.tech-one {
+    top: 35px;
+    left: -55px;
+    right: auto;
+}
+
+.tech-two {
+    bottom: 35px;
+    right: -55px;
+    left: auto;
+    animation-delay: 1s;
+}
+
+@media (max-width: 850px) {
+    .tech-one {
+        left: -20px;
+    }
+
+    .tech-two {
+        right: -20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-tech {
+        font-size: 10px;
+        padding: 9px 12px;
+    }
+
+    .tech-one {
+        left: -10px;
+    }
+
+    .tech-two {
+        right: -10px;
+    }
+}
