@@ -2281,3 +2281,25 @@ button:focus-visible,
         right: -5px;
     }
 }
+
+html {
+    overflow-y: scroll !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+}
+
+body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100vh;
+}
+
+main {
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.tech-background {
+    pointer-events: none !important;
+}
