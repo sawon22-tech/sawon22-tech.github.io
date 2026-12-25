@@ -2303,3 +2303,37 @@ main {
 .tech-background {
     pointer-events: none !important;
 }
+
+/* FINAL PAGE SCROLL FIX */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+body {
+    min-height: 100vh;
+}
+
+main {
+    display: block;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.tech-background {
+    pointer-events: none !important;
+}
+
+.hero {
+    overflow: visible !important;
+    height: auto !important;
+}
+
+section {
+    scroll-margin-top: 100px;
+}
