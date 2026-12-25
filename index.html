@@ -500,70 +500,112 @@ if (skillPopup) {
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkill(); });
 }
 
-// Bangladesh live clock (UTC+6)
-const timeOptions = { timeZone: 'Asia/Dhaka' };
-const clockFormatter = new Intl.DateTimeFormat('en-GB', { ...timeOptions, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-const ampmFormatter = new Intl.DateTimeFormat('en-US', { ...timeOptions, hour: 'numeric', hour12: true });
-const dateFormatter = new Intl.DateTimeFormat('en-US', { ...timeOptions, weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+// Bangladesh live clock and date (Asia/Dhaka, UTC+6)
+const DHAKA_TIME_ZONE = 'Asia/Dhaka';
+const clockElement = document.getElementById('liveClock');
+const ampmElement = document.getElementById('liveAmPm');
+const dateElement = document.getElementById('liveDate');
+
+const clockFormatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone: DHAKA_TIME_ZONE,
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: true
+});
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: DHAKA_TIME_ZONE,
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+});
+const datePartsFormatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: DHAKA_TIME_ZONE,
+    year: 'numeric', month: 'numeric', day: 'numeric'
+});
+
 function getDhakaNow() {
-    const parts = new Intl.DateTimeFormat('en-US', { ...timeOptions, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
-    const part = type => Number(parts.find(item => item.type === type).value);
-    return { year: part('year'), month: part('month') - 1, day: part('day') };
+    const parts = datePartsFormatter.formatToParts(new Date());
+    const getPart = type => Number(parts.find(part => part.type === type).value);
+    return {
+        year: getPart('year'),
+        month: getPart('month') - 1,
+        day: getPart('day')
+    };
 }
+
 function updateClock() {
     const now = new Date();
-    const clock = document.getElementById('liveClock');
-    const ampm = document.getElementById('liveAmPm');
-    const date = document.getElementById('liveDate');
-    if (clock) clock.textContent = clockFormatter.format(now);
-    if (ampm) ampm.textContent = ampmFormatter.format(now).split(' ').pop();
-    if (date) date.textContent = dateFormatter.format(now);
+    const timeParts = clockFormatter.formatToParts(now);
+    const getTimePart = type => timeParts.find(part => part.type === type)?.value || '';
+
+    if (clockElement) {
+        clockElement.textContent = `${getTimePart('hour')}:${getTimePart('minute')}:${getTimePart('second')}`;
+    }
+    if (ampmElement) {
+        ampmElement.textContent = getTimePart('dayPeriod').toUpperCase();
+    }
+    if (dateElement) {
+        dateElement.textContent = dateFormatter.format(now);
+        dateElement.style.display = 'block';
+        dateElement.style.visibility = 'visible';
+    }
 }
+
 updateClock();
 setInterval(updateClock, 1000);
 
-// Calendar uses Bangladesh's current date; month navigation is independent.
-let visibleYear, visibleMonth;
-const todayBD = getDhakaNow();
+// Calendar follows Bangladesh's current date.
+let visibleYear;
+let visibleMonth;
+let todayBD = getDhakaNow();
 visibleYear = todayBD.year;
 visibleMonth = todayBD.month;
-const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+const monthFormatter = new Intl.DateTimeFormat('en-US', {
+    month: 'long', year: 'numeric', timeZone: 'UTC'
+});
+
 function renderCalendar() {
     const monthTitle = document.getElementById('calendarMonth');
     const daysContainer = document.getElementById('calendarDays');
     if (!monthTitle || !daysContainer) return;
+
     monthTitle.textContent = monthFormatter.format(new Date(Date.UTC(visibleYear, visibleMonth, 1)));
     daysContainer.innerHTML = '';
+
     const firstDay = new Date(Date.UTC(visibleYear, visibleMonth, 1)).getUTCDay();
     const daysInMonth = new Date(Date.UTC(visibleYear, visibleMonth + 1, 0)).getUTCDate();
+
     for (let i = 0; i < firstDay; i++) {
         const blank = document.createElement('span');
         blank.className = 'calendar-day empty';
         blank.setAttribute('aria-hidden', 'true');
         daysContainer.appendChild(blank);
     }
+
     for (let day = 1; day <= daysInMonth; day++) {
         const cell = document.createElement('span');
         cell.className = 'calendar-day';
-        cell.textContent = day;
+        cell.textContent = String(day);
         if (visibleYear === todayBD.year && visibleMonth === todayBD.month && day === todayBD.day) {
             cell.classList.add('today');
-            cell.setAttribute('aria-label', 'Today, ' + day);
+            cell.setAttribute('aria-label', `Today, ${day}`);
         }
         daysContainer.appendChild(cell);
     }
 }
+
 function changeMonth(amount) {
-    const date = new Date(Date.UTC(visibleYear, visibleMonth + amount, 1));
-    visibleYear = date.getUTCFullYear();
-    visibleMonth = date.getUTCMonth();
+    const next = new Date(Date.UTC(visibleYear, visibleMonth + amount, 1));
+    visibleYear = next.getUTCFullYear();
+    visibleMonth = next.getUTCMonth();
     renderCalendar();
 }
+
 document.getElementById('prevMonth')?.addEventListener('click', () => changeMonth(-1));
 document.getElementById('nextMonth')?.addEventListener('click', () => changeMonth(1));
 document.getElementById('todayButton')?.addEventListener('click', () => {
-    const current = getDhakaNow();
-    visibleYear = current.year; visibleMonth = current.month; renderCalendar();
+    todayBD = getDhakaNow();
+    visibleYear = todayBD.year;
+    visibleMonth = todayBD.month;
+    renderCalendar();
 });
 renderCalendar();
 
