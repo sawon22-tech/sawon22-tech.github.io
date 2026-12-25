@@ -574,5 +574,150 @@ document.addEventListener("keydown", function(e) {
 
 </script>
 
+/* =================================
+   LIVE BANGLADESH CLOCK
+================================= */
+
+const clock = document.getElementById("liveClock");
+const ampm = document.getElementById("liveAmPm");
+const liveDate = document.getElementById("liveDate");
+
+const timeZone = "Asia/Dhaka";
+
+function updateClock() {
+    const now = new Date();
+
+    clock.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+    }).format(now);
+
+    ampm.textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        hour: "numeric",
+        hour12: true
+    }).formatToParts(now)
+      .find(part => part.type === "dayPeriod").value;
+
+    liveDate.textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone,
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(now);
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* =================================
+   LIVE CALENDAR
+================================= */
+
+const monthTitle = document.getElementById("calendarMonth");
+const calendarDays = document.getElementById("calendarDays");
+
+const todayParts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+}).formatToParts(new Date());
+
+const todayValues = {};
+todayParts.forEach(part => {
+    todayValues[part.type] = Number(part.value);
+});
+
+const today = {
+    year: todayValues.year,
+    month: todayValues.month - 1,
+    day: todayValues.day
+};
+
+let viewYear = today.year;
+let viewMonth = today.month;
+
+function renderCalendar() {
+    const firstDay = new Date(viewYear, viewMonth, 1).getDay();
+
+    const totalDays = new Date(
+        viewYear,
+        viewMonth + 1,
+        0
+    ).getDate();
+
+    monthTitle.textContent = new Date(
+        viewYear,
+        viewMonth
+    ).toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric"
+    });
+
+    calendarDays.innerHTML = "";
+
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.className = "calendar-day empty";
+        calendarDays.appendChild(empty);
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+        const cell = document.createElement("div");
+
+        cell.className = "calendar-day";
+        cell.textContent = day;
+
+        if (
+            day === today.day &&
+            viewMonth === today.month &&
+            viewYear === today.year
+        ) {
+            cell.classList.add("today");
+        }
+
+        calendarDays.appendChild(cell);
+    }
+}
+
+document.getElementById("prevMonth")
+    .addEventListener("click", () => {
+        viewMonth--;
+
+        if (viewMonth < 0) {
+            viewMonth = 11;
+            viewYear--;
+        }
+
+        renderCalendar();
+    });
+
+document.getElementById("nextMonth")
+    .addEventListener("click", () => {
+        viewMonth++;
+
+        if (viewMonth > 11) {
+            viewMonth = 0;
+            viewYear++;
+        }
+
+        renderCalendar();
+    });
+
+document.getElementById("todayButton")
+    .addEventListener("click", () => {
+        viewYear = today.year;
+        viewMonth = today.month;
+        renderCalendar();
+    });
+
+renderCalendar();
+
 </body>
 </html>
