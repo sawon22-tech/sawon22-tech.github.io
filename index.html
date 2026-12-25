@@ -1,761 +1,273 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#080b16">
-    <meta name="description" content="Sawon Baidya - Personal Portfolio, Electrical and Electronic Engineering and AI Technology Enthusiast.">
-    <title>Sawon Baidya | AI &amp; Technology Portfolio</title>
-
-    <link rel="stylesheet" href="./style.css?v=8">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="Sawon Baidya — Electrical and Electronic Engineering graduate exploring AI and modern technology.">
+<title>Sawon Baidya | Premium Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./style.css?v=9">
 </head>
 <body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grid-bg"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- FUTURISTIC BACKGROUND -->
-<div class="tech-background" aria-hidden="true">
-    <div class="tech-glow glow-orange"></div>
-    <div class="tech-glow glow-blue"></div>
-    <div class="tech-glow glow-purple"></div>
-    <div class="tech-glow glow-pink"></div>
-    <div class="tech-network"></div>
-    <div class="binary-code">
-        010101 010000 110101 010101
-        101010 010101 110010 010101
+<header class="header">
+  <nav class="nav container">
+    <a class="brand" href="#home"><span class="brand-icon">S<span>.</span></span> SAWON BAIDYA</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
     </div>
-    <div class="tech-particles"></div>
-</div>
-
-<!-- HEADER -->
-<header>
-    <nav class="navbar">
-
-        <a href="#home" class="logo">
-            <img src="sawon.jpg" alt="Sawon Baidya">
-            Sawon Baidya<span>.</span>
-        </a>
-
-        <button class="menu-toggle" id="menuToggle" type="button"
-        aria-label="Toggle navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <ul id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#live-time">Live Time</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-    </nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme"><i class="fa-solid fa-sun"></i></button>
+  </nav>
 </header>
 
 <main>
-
-
-<!-- UPDATED HERO SECTION -->
-<section id="home" class="hero">
-
-    <div class="hero-text">
-
-        <span class="hero-label">
-            <i class="fa-solid fa-circle"></i>
-            WELCOME TO MY PORTFOLIO
-        </span>
-
-        <h3>Hello, I'm</h3>
-
-        <h1>SAWON BAIDYA<span>.</span></h1>
-
-        <h2 class="typing-line">
-            I'm interested in
-            <span id="typing"></span><span class="cursor">|</span>
-        </h2>
-
-        <p>
-            An Electrical and Electronic Engineering graduate
-            passionate about Artificial Intelligence, modern
-            technology, computer systems and digital innovation.
-            Always learning, exploring and building new ideas.
-        </p>
-
-        <div class="hero-buttons">
-
-            <a href="#contact" class="btn">
-                Contact Me
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-            <a href="#projects" class="btn btn-explore">
-                View Projects
-                <i class="fa-solid fa-code"></i>
-            </a>
-
-            <a href="cv.pdf" download class="btn btn-cv">
-                Download CV
-                <i class="fa-solid fa-download"></i>
-            </a>
-
-        </div>
-
-        <div class="hero-socials">
-
-            <a href="https://github.com/sawon22-tech"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-            </a>
-
-            <a href="https://www.facebook.com/"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Facebook">
-                <i class="fa-brands fa-facebook"></i>
-            </a>
-
-            <a href="mailto:sawonbaidya87@gmail.com"
-               aria-label="Email">
-                <i class="fa-solid fa-envelope"></i>
-            </a>
-
-        </div>
-
+<section class="hero container section" id="home">
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span class="pulse"></span> WELCOME TO MY DIGITAL SPACE</div>
+    <p class="hello">Hello, I'm</p>
+    <h1>SAWON <span>BAIDYA</span><b>.</b></h1>
+    <h2 class="role-line">Exploring <span id="typing">Artificial Intelligence</span><i class="cursor">|</i></h2>
+    <p class="hero-desc">An Electrical and Electronic Engineering graduate passionate about Artificial Intelligence, modern technology, computer systems and digital innovation. Always learning, exploring and building new ideas.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <a class="btn btn-outline" href="#contact">Let's connect <i class="fa-regular fa-paper-plane"></i></a>
+      <a class="btn btn-outline" href="cv.pdf" download>Download CV <i class="fa-solid fa-download"></i></a>
     </div>
-
-    <div class="hero-image">
-
-        <div class="image-glow"></div>
-
-        <div class="hero-image-border">
-            <img src="sawon.jpg" alt="Sawon Baidya">
-        </div>
-
-        <div class="floating-tech tech-one">
-            <i class="fa-solid fa-microchip"></i>
-            AI Explorer
-        </div>
-
-        <div class="floating-tech tech-two">
-            <i class="fa-solid fa-code"></i>
-            Technology
-        </div>
-
+    <div class="socials">
+      <a href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="mailto:sawonbaidya87@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+      <span>Find me online</span>
     </div>
-
+  </div>
+  <div class="hero-visual reveal">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="portrait"><img src="sawon.jpg" alt="Sawon Baidya" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='grid'"><span id="portraitFallback">SB</span></div>
+    <div class="float-chip chip-one"><i class="fa-solid fa-brain"></i> AI Explorer</div>
+    <div class="float-chip chip-two"><i class="fa-solid fa-microchip"></i> Technology</div>
+    <div class="visual-caption">CURIOUS MIND · CONTINUOUS GROWTH</div>
+  </div>
+  <a class="scroll-cue" href="#about"><span></span> SCROLL TO DISCOVER</a>
 </section>
 
-
-<!-- ABOUT SECTION V2 -->
-<section id="about" class="section about-section">
-
-    <span class="section-tag">DISCOVER MY JOURNEY</span>
-
-    <h2>About <span>Me</span></h2>
-
-    <p class="about-subtitle">
-        A little introduction about who I am,
-        what I do and what inspires me.
-    </p>
-
-    <div class="about-v2-container">
-
-        <div class="about-main-card">
-
-            <div class="about-card-icon">
-                <i class="fa-solid fa-user-astronaut"></i>
-            </div>
-
-            <h3>Hello, I'm Sawon Baidya!</h3>
-
-            <p>
-                I am an Electrical and Electronic Engineering
-                graduate from AKMU, Dhaka, Bangladesh.
-
-                I have a strong interest in Artificial Intelligence,
-                modern technology, computer systems and digital
-                innovation.
-
-                I enjoy learning new technologies, exploring
-                creative ideas and developing my technical knowledge.
-                My goal is to continuously improve my skills and
-                build a meaningful future in the technology field.
-            </p>
-
-            <div class="about-highlight">
-                <i class="fa-solid fa-lightbulb"></i>
-                Always Learning, Always Exploring.
-            </div>
-
-        </div>
-
-        <div class="about-details-grid">
-
-            <div class="about-detail-card">
-                <div class="about-detail-icon">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                </div>
-                <h4>Education</h4>
-                <p>BSc in Electrical & Electronic Engineering</p>
-                <span>AKMU, Dhaka</span>
-            </div>
-
-            <div class="about-detail-card">
-                <div class="about-detail-icon">
-                    <i class="fa-solid fa-microchip"></i>
-                </div>
-                <h4>Interest</h4>
-                <p>Artificial Intelligence</p>
-                <span>Modern Technology</span>
-            </div>
-
-            <div class="about-detail-card">
-                <div class="about-detail-icon">
-                    <i class="fa-solid fa-location-dot"></i>
-                </div>
-                <h4>Location</h4>
-                <p>Bangladesh</p>
-                <span>South Asia</span>
-            </div>
-
-            <div class="about-detail-card">
-                <div class="about-detail-icon">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <h4>Development</h4>
-                <p>Web Development</p>
-                <span>HTML & CSS</span>
-            </div>
-
-        </div>
-
+<section class="section container" id="about">
+  <div class="section-head reveal"><span class="kicker">01 / INTRODUCTION</span><h2>Curiosity drives <em>everything.</em></h2><p>A little about who I am, what I do and what inspires me.</p></div>
+  <div class="about-grid">
+    <article class="panel about-panel reveal"><div class="icon-box"><i class="fa-solid fa-user-astronaut"></i></div><h3>Hello, I'm Sawon Baidya!</h3>
+      <p>I am an Electrical and Electronic Engineering graduate from AKMU, Dhaka, Bangladesh. I have a strong interest in Artificial Intelligence, modern technology, computer systems and digital innovation.</p>
+      <p>I enjoy learning new technologies, exploring creative ideas and developing my technical knowledge. My goal is to continuously improve my skills and build a meaningful future in the technology field.</p>
+      <div class="quote"><i class="fa-solid fa-lightbulb"></i> Always learning. Always exploring.</div>
+    </article>
+    <div class="facts">
+      <article class="panel fact reveal"><i class="fa-solid fa-graduation-cap"></i><small>EDUCATION</small><strong>BSc in EEE</strong><span>AKMU, Dhaka</span></article>
+      <article class="panel fact reveal"><i class="fa-solid fa-brain"></i><small>INTEREST</small><strong>Artificial Intelligence</strong><span>Emerging technology</span></article>
+      <article class="panel fact reveal"><i class="fa-solid fa-location-dot"></i><small>BASED IN</small><strong>Bangladesh</strong><span>South Asia</span></article>
+      <article class="panel fact reveal"><i class="fa-solid fa-code"></i><small>BUILDING WITH</small><strong>Web Development</strong><span>HTML, CSS & JavaScript</span></article>
     </div>
-
-    <div class="about-bottom">
-        <i class="fa-solid fa-rocket"></i>
-        <span>Turning Curiosity Into Knowledge</span>
-    </div>
-
+  </div>
 </section>
 
-
-<!-- SKILL POPUP -->
-<div id="skillPopup" class="skill-popup"
-role="dialog" aria-modal="true" aria-labelledby="popupTitle">
-
-    <div class="popup-content">
-
-        <button class="close-popup" onclick="closeSkill()"
-        aria-label="Close popup">&times;</button>
-
-        <div class="popup-icon">
-            <i class="fa-solid fa-microchip"></i>
-        </div>
-
-        <h2 id="popupTitle">Skill Details</h2>
-
-        <p id="popupMessage"></p>
-
-        <span class="coming-soon">Coming Soon...</span>
-
-    </div>
-
-</div>
-
-
-<!-- SKILLS SECTION V3 -->
-<section id="skills" class="section skills-section">
-
-    <span class="section-tag">MY EXPERTISE</span>
-
-    <h2>My Skills & <span>Expertise</span></h2>
-
-    <p class="skills-intro">
-        Exploring technologies, developing technical knowledge
-        and continuously improving my abilities.
-    </p>
-
-    <div class="skills-v3-grid">
-
-        <div class="skill-v3-card" onclick="openSkill('Electrical Engineering')">
-            <div class="skill-v3-icon">
-                <i class="fa-solid fa-bolt"></i>
-            </div>
-            <span class="skill-category">ENGINEERING</span>
-            <h3>Electrical Engineering</h3>
-            <p>Electrical fundamentals, electrical machines and power systems.</p>
-            <div class="skill-tags">
-                <span>Electrical</span>
-                <span>Power Systems</span>
-            </div>
-            <div class="skill-card-link">
-                Explore Skill <i class="fa-solid fa-arrow-right"></i>
-            </div>
-        </div>
-
-        <div class="skill-v3-card" onclick="openSkill('Electronics & Circuits')">
-            <div class="skill-v3-icon">
-                <i class="fa-solid fa-microchip"></i>
-            </div>
-            <span class="skill-category">TECHNICAL</span>
-            <h3>Electronics & Circuits</h3>
-            <p>Electronic components, circuit fundamentals and basic electronics.</p>
-            <div class="skill-tags">
-                <span>Electronics</span>
-                <span>Circuits</span>
-            </div>
-            <div class="skill-card-link">
-                Explore Skill <i class="fa-solid fa-arrow-right"></i>
-            </div>
-        </div>
-
-        <div class="skill-v3-card" onclick="openSkill('Artificial Intelligence')">
-            <div class="skill-v3-icon">
-                <i class="fa-solid fa-brain"></i>
-            </div>
-            <span class="skill-category">INNOVATION</span>
-            <h3>Artificial Intelligence</h3>
-            <p>Exploring AI tools, intelligent technologies and creative applications.</p>
-            <div class="skill-tags">
-                <span>AI Tools</span>
-                <span>Innovation</span>
-            </div>
-            <div class="skill-card-link">
-                Explore Skill <i class="fa-solid fa-arrow-right"></i>
-            </div>
-        </div>
-
-        <div class="skill-v3-card" onclick="openSkill('Computer Skills')">
-            <div class="skill-v3-icon">
-                <i class="fa-solid fa-computer"></i>
-            </div>
-            <span class="skill-category">COMPUTING</span>
-            <h3>Computer Skills</h3>
-            <p>Computer operation, internet usage and digital productivity tools.</p>
-            <div class="skill-tags">
-                <span>Computer</span>
-                <span>Internet</span>
-            </div>
-            <div class="skill-card-link">
-                Explore Skill <i class="fa-solid fa-arrow-right"></i>
-            </div>
-        </div>
-
-        <div class="skill-v3-card" onclick="openSkill('Web Development')">
-            <div class="skill-v3-icon">
-                <i class="fa-solid fa-code"></i>
-            </div>
-            <span class="skill-category">DEVELOPMENT</span>
-            <h3>Web Development</h3>
-            <p>Building personal websites using modern web technologies.</p>
-            <div class="skill-tags">
-                <span>HTML</span>
-                <span>CSS</span>
-            </div>
-            <div class="skill-card-link">
-                Explore Skill <i class="fa-solid fa-arrow-right"></i>
-            </div>
-        </div>
-
-        <div class="skill-v3-card" onclick="openSkill('Microsoft Office')">
-            <div class="skill-v3-icon">
-                <i class="fa-solid fa-file-excel"></i>
-            </div>
-            <span class="skill-category">PRODUCTIVITY</span>
-            <h3>Microsoft Office</h3>
-            <p>Working with documents, spreadsheets and presentations.</p>
-            <div class="skill-tags">
-                <span>MS Word</span>
-                <span>Excel</span>
-                <span>PowerPoint</span>
-            </div>
-            <div class="skill-card-link">
-                Explore Skill <i class="fa-solid fa-arrow-right"></i>
-            </div>
-        </div>
-
-    </div>
-
-    <div class="skills-bottom-text">
-        <i class="fa-solid fa-lightbulb"></i>
-        Learning Today, Improving Every Day.
-    </div>
-
+<section class="section container" id="skills">
+  <div class="section-head reveal"><span class="kicker">02 / CAPABILITIES</span><h2>Skills & <em>interests.</em></h2><p>Areas I have studied, practiced or am actively exploring.</p></div>
+  <div class="skills-grid">
+    <article class="panel skill reveal"><i class="fa-solid fa-bolt"></i><h3>Electrical Engineering</h3><p>Electrical fundamentals, electrical machines and power systems.</p><div class="tags"><span>Electrical</span><span>Power Systems</span></div></article>
+    <article class="panel skill reveal"><i class="fa-solid fa-microchip"></i><h3>Electronics & Circuits</h3><p>Electronic components, circuit fundamentals and basic electronics.</p><div class="tags"><span>Electronics</span><span>Circuits</span></div></article>
+    <article class="panel skill reveal"><i class="fa-solid fa-brain"></i><h3>Artificial Intelligence</h3><p>Exploring AI tools, intelligent technologies and creative applications.</p><div class="tags"><span>AI Tools</span><span>Innovation</span></div></article>
+    <article class="panel skill reveal"><i class="fa-solid fa-computer"></i><h3>Computer Skills</h3><p>Computer operation, internet usage and digital productivity tools.</p><div class="tags"><span>Computer</span><span>Internet</span></div></article>
+    <article class="panel skill reveal"><i class="fa-solid fa-code"></i><h3>Web Development</h3><p>Building personal websites using modern web technologies.</p><div class="tags"><span>HTML</span><span>CSS</span></div></article>
+    <article class="panel skill reveal"><i class="fa-solid fa-file-excel"></i><h3>Microsoft Office</h3><p>Working with documents, spreadsheets and presentations.</p><div class="tags"><span>Word</span><span>Excel</span><span>PowerPoint</span></div></article>
+  </div>
 </section>
 
-
-<!-- PROJECTS SECTION -->
-<section id="projects" class="section">
-
-    <span class="section-tag">MY WORK</span>
-
-    <h2>Explore My Projects</h2>
-
-    <p class="skills-intro">
-        A space for my digital creations and technology experiments.
-    </p>
-
-    <div class="professional-skills">
-
-        <div class="skill-card project-card">
-
-            <div class="skill-icon">
-                <i class="fa-solid fa-globe"></i>
-            </div>
-
-            <h3>Personal Portfolio</h3>
-
-            <p>
-                My personal website built with HTML and CSS.
-            </p>
-
-            <a href="https://sawon22-tech.github.io"
-            target="_blank" rel="noopener noreferrer">
-                Visit Website
-                <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-
-        </div>
-
-        <div class="skill-card project-card">
-
-            <div class="skill-icon">
-                <i class="fa-solid fa-brain"></i>
-            </div>
-
-            <h3>AI Exploration</h3>
-
-            <p>
-                Exploring artificial intelligence and emerging technologies.
-            </p>
-
-            <span class="coming-soon">More Coming Soon</span>
-
-        </div>
-
-    </div>
-
+<section class="section container" id="projects">
+  <div class="section-head reveal"><span class="kicker">03 / SELECTED WORK</span><h2>Ideas into <em>experiments.</em></h2><p>A growing collection of digital creations and technology explorations.</p></div>
+  <div class="filters reveal" role="group" aria-label="Filter projects">
+    <button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="web">Web</button><button class="filter" data-filter="exploration">Exploration</button>
+  </div>
+  <div class="projects-grid" id="projectsGrid">
+    <article class="project panel reveal" data-category="web">
+      <div class="project-art art-web"><div class="window-dots"><i></i><i></i><i></i></div><div class="art-logo">SB<span>.</span></div><div class="art-bars"><i></i><i></i><i></i></div><small>PERSONAL / PORTFOLIO</small></div>
+      <div class="project-body"><div class="project-meta"><span>WEB DEVELOPMENT</span><span>01</span></div><h3>Personal Portfolio</h3><p>A personal website presenting my background, interests, skills and growing work in technology.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://sawon22-tech.github.io" target="_blank" rel="noopener noreferrer">Visit live website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+    </article>
+    <article class="project panel reveal" data-category="exploration">
+      <div class="project-art art-ai"><div class="ai-core"><i class="fa-solid fa-brain"></i></div><span class="ai-node n1"></span><span class="ai-node n2"></span><span class="ai-node n3"></span><small>LEARNING / RESEARCH</small></div>
+      <div class="project-body"><div class="project-meta"><span>TECH EXPLORATION</span><span>02</span></div><h3>AI Exploration</h3><p>Ongoing exploration of artificial intelligence tools, emerging technologies and practical creative applications.</p><div class="tags"><span>Artificial Intelligence</span><span>Research</span></div><span class="project-link muted">Ongoing learning <i class="fa-solid fa-arrow-trend-up"></i></span></div>
+    </article>
+  </div>
+  <p class="note"><i class="fa-solid fa-circle-info"></i> Add future projects by duplicating a project card and editing its title, details, category and link.</p>
 </section>
 
-<!-- LIVE CLOCK & CALENDAR -->
-<section class="section live-section" id="live-time">
-
-    <div class="live-heading">
-
-        <span class="section-tag">REAL TIME</span>
-
-        <h2>Live Time & Calendar</h2>
-
-        <p>Stay connected with the present moment.</p>
-
-    </div>
-
-    <div class="live-grid">
-
-        <!-- DIGITAL CLOCK -->
-        <div class="live-card clock-card">
-
-            <div class="live-card-icon">◷</div>
-
-            <span class="live-label">DIGITAL CLOCK</span>
-
-            <div id="liveClock">00:00:00</div>
-
-            <div id="liveAmPm">AM</div>
-
-            <div id="liveDate">Loading date...</div>
-
-            <div class="timezone">
-                🌐 Bangladesh Standard Time (UTC+6)
-            </div>
-
-        </div>
-
-        <!-- CALENDAR -->
-        <div class="live-card calendar-card">
-
-            <div class="calendar-top">
-
-                <div>
-                    <span class="live-label">LIVE CALENDAR</span>
-                    <h3 id="calendarMonth">Loading...</h3>
-                </div>
-
-                <div class="calendar-buttons">
-
-                    <button id="prevMonth"
-                    aria-label="Previous month">‹</button>
-
-                    <button id="nextMonth"
-                    aria-label="Next month">›</button>
-
-                </div>
-
-            </div>
-
-            <div class="calendar-weekdays">
-                <span>Sun</span>
-                <span>Mon</span>
-                <span>Tue</span>
-                <span>Wed</span>
-                <span>Thu</span>
-                <span>Fri</span>
-                <span>Sat</span>
-            </div>
-
-            <div id="calendarDays" class="calendar-days"></div>
-
-            <div class="calendar-footer">
-
-                <span class="today-dot"></span>
-
-                Today
-
-                <button id="todayButton">Go to Today</button>
-
-            </div>
-
-        </div>
-
-    </div>
-
+<section class="section container" id="journey">
+  <div class="section-head reveal"><span class="kicker">04 / BACKGROUND</span><h2>Education & <em>learning path.</em></h2><p>The foundation behind my interest in engineering and technology.</p></div>
+  <div class="timeline">
+    <article class="timeline-item reveal"><span class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></span><div class="panel timeline-card"><small>EDUCATION</small><h3>BSc in Electrical & Electronic Engineering</h3><strong>AKMU · Dhaka, Bangladesh</strong><p>Graduated in Electrical and Electronic Engineering, building a foundation in electrical systems, electronics and engineering principles.</p></div></article>
+    <article class="timeline-item reveal"><span class="timeline-icon"><i class="fa-solid fa-laptop-code"></i></span><div class="panel timeline-card"><small>CONTINUOUS LEARNING</small><h3>Web Development & Digital Skills</h3><p>Practicing website creation and developing digital productivity skills through hands-on learning.</p></div></article>
+    <article class="timeline-item reveal"><span class="timeline-icon"><i class="fa-solid fa-brain"></i></span><div class="panel timeline-card"><small>EXPLORATION</small><h3>Artificial Intelligence & Emerging Technology</h3><p>Exploring AI tools, intelligent technologies and ways they can support creative and practical work.</p></div></article>
+  </div>
+  <p class="note"><i class="fa-solid fa-circle-info"></i> Exact dates were not available in the previous portfolio, so none have been guessed.</p>
 </section>
 
-<!-- CONTACT SECTION -->
-<section id="contact" class="section contact-section">
-
-    <span class="section-tag">GET IN TOUCH</span>
-
-    <h2>Let's Connect</h2>
-
-    <p>
-        Interested in technology or have something to discuss?
-        Feel free to connect with me.
-    </p>
-
-    <div class="contact-buttons">
-
-        <a href="mailto:sawonbaidya87@gmail.com" class="btn">
-
-            <i class="fa-solid fa-envelope"></i>
-            Email Me
-
-        </a>
-
-        <a href="https://github.com/sawon22-tech"
-        target="_blank" rel="noopener noreferrer"
-        class="btn btn-explore">
-
-            <i class="fa-brands fa-github"></i>
-            GitHub
-
-        </a>
-
-        <a href="https://www.facebook.com/"
-        target="_blank" rel="noopener noreferrer" class="btn btn-explore">
-            <i class="fa-brands fa-facebook"></i>
-            Facebook
-        </a>
-
-    </div>
+<section class="section container" id="certificates">
+  <div class="section-head reveal"><span class="kicker">05 / RECOGNITION</span><h2>Certificates & <em>achievements.</em></h2><p>A place to showcase verified courses, credentials and milestones.</p></div>
+  <article class="panel certificate-panel reveal"><div class="certificate-icon"><i class="fa-solid fa-award"></i></div><div><small class="kicker">YOUR NEXT MILESTONE</small><h3>Certificates coming soon</h3><p>No certificate details were included in the original portfolio. Add the real certificate name, issuing organization, date and credential link here when ready.</p></div><span class="verified"><i class="fa-solid fa-shield-halved"></i> Verified details only</span></article>
 </section>
 
+<section class="section container" id="live-time">
+  <div class="section-head reveal"><span class="kicker">06 / LIVE WIDGET</span><h2>Time, right <em>now.</em></h2><p>Bangladesh Standard Time and a live calendar.</p></div>
+  <div class="time-grid">
+    <article class="panel time-card reveal"><span class="time-label"><i class="fa-regular fa-clock"></i> DHAKA LOCAL TIME</span><div id="liveClock">00:00:00</div><div id="liveAmPm">AM</div><p id="liveDate">Loading date...</p><small>Asia/Dhaka · UTC+6</small></article>
+    <article class="panel calendar-card reveal"><div class="calendar-head"><div><span class="time-label">LIVE CALENDAR</span><h3 id="calendarMonth">Loading...</h3></div><div class="calendar-controls"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+      <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="calendarDays" class="calendar-days"></div><div class="calendar-foot"><span><i></i> Today</span><button id="todayButton">Go to today</button></div>
+    </article>
+  </div>
+</section>
+
+<section class="section container" id="contact">
+  <div class="section-head reveal"><span class="kicker">07 / GET IN TOUCH</span><h2>Have an idea? <em>Let's talk.</em></h2><p>Interested in technology, collaboration or simply want to say hello? Send me a message.</p></div>
+  <div class="contact-grid">
+    <article class="panel contact-info reveal"><div class="icon-box"><i class="fa-regular fa-paper-plane"></i></div><h3>Let's create something meaningful.</h3><p>I'm always interested in learning, exchanging ideas and connecting with people who are passionate about technology.</p><a href="mailto:sawonbaidya87@gmail.com"><i class="fa-regular fa-envelope"></i> sawonbaidya87@gmail.com</a><a href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> github.com/sawon22-tech</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a></article>
+    <form class="panel contact-form reveal" id="contactForm">
+      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" maxlength="80" required></div>
+      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" maxlength="120" required></div>
+      <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What would you like to discuss?" maxlength="120" required></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Write your message..." maxlength="3000" required></textarea></div>
+      <button class="btn btn-primary submit-btn" type="submit">Prepare email <i class="fa-regular fa-paper-plane"></i></button>
+      <p class="form-note" id="formNote">This form opens your email app with the message filled in. It does not send or store data on a server.</p>
+    </form>
+  </div>
+</section>
 </main>
 
-<footer>
-    <p>© <span id="copyrightYear"></span> Sawon Baidya. All Rights Reserved.</p>
-    <a href="#home" class="back-to-top" aria-label="Back to top">
-        <i class="fa-solid fa-arrow-up"></i>
-    </a>
-</footer>
+<footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-icon">S<span>.</span></span> SAWON BAIDYA</a><p>Designed with curiosity & a love for technology.</p><span>© <span id="copyrightYear"></span> Sawon Baidya</span></div></footer>
+<button class="back-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
+(() => {
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 
-// Reliable section navigation (desktop and mobile).
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', event => {
-        const targetId = anchor.getAttribute('href');
-        if (!targetId || targetId === '#') return;
-        const target = document.querySelector(targetId);
-        if (!target) return;
-        event.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', targetId);
-        }
-    });
-});
+  // Theme preference
+  const themeButton = $('#themeToggle');
+  const savedTheme = localStorage.getItem('sawon-theme');
+  if (savedTheme === 'light') document.documentElement.dataset.theme = 'light';
+  const updateThemeIcon = () => {
+    const light = document.documentElement.dataset.theme === 'light';
+    themeButton.innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    themeButton.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  };
+  updateThemeIcon();
+  themeButton.addEventListener('click', () => {
+    document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    localStorage.setItem('sawon-theme', document.documentElement.dataset.theme);
+    updateThemeIcon();
+  });
 
-// Mobile navigation
-const menuToggle = document.getElementById('menuToggle');
-const navLinks = document.getElementById('navLinks');
-if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('active');
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-        menuToggle.innerHTML = isOpen
-            ? '<i class="fa-solid fa-xmark"></i>'
-            : '<i class="fa-solid fa-bars"></i>';
-    });
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-        });
-    });
-}
+  // Mobile navigation
+  const menu = $('#menuToggle'), nav = $('#navLinks');
+  menu.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+    menu.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  });
+  $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); menu.setAttribute('aria-expanded','false');
+    menu.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }));
 
-// Typing animation
-const typingElement = document.getElementById('typing');
-if (typingElement) {
-    const words = ['Artificial Intelligence', 'Modern Technology', 'Web Development', 'Digital Innovation'];
-    let wordIndex = 0, charIndex = 0, deleting = false;
-    function typeWords() {
-        const word = words[wordIndex];
-        typingElement.textContent = word.slice(0, charIndex);
-        if (!deleting && charIndex < word.length) { charIndex++; setTimeout(typeWords, 95); }
-        else if (deleting && charIndex > 0) { charIndex--; setTimeout(typeWords, 45); }
-        else {
-            deleting = !deleting;
-            if (!deleting) wordIndex = (wordIndex + 1) % words.length;
-            setTimeout(typeWords, deleting ? 1100 : 250);
-        }
-    }
-    typeWords();
-}
+  // Typewriter
+  const words = ['Artificial Intelligence','Modern Technology','Digital Innovation','Engineering'];
+  let wordIndex=0, charIndex=0, deleting=false;
+  const typing = $('#typing');
+  function type() {
+    const word = words[wordIndex];
+    charIndex += deleting ? -1 : 1;
+    typing.textContent = word.slice(0, charIndex);
+    let delay = deleting ? 48 : 88;
+    if (!deleting && charIndex === word.length) { deleting=true; delay=1250; }
+    else if (deleting && charIndex === 0) { deleting=false; wordIndex=(wordIndex+1)%words.length; delay=350; }
+    setTimeout(type, delay);
+  }
+  type();
 
-// Skill popup
-const skillPopup = document.getElementById('skillPopup');
-const popupTitle = document.getElementById('popupTitle');
-const popupMessage = document.getElementById('popupMessage');
-function openSkill(name) {
-    if (!skillPopup) return;
-    popupTitle.textContent = name;
-    popupMessage.textContent = 'This section highlights my knowledge and ongoing learning in ' + name + '.';
-    skillPopup.style.display = 'flex';
-}
-function closeSkill() { if (skillPopup) skillPopup.style.display = 'none'; }
-if (skillPopup) {
-    skillPopup.addEventListener('click', event => { if (event.target === skillPopup) closeSkill(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeSkill(); });
-}
+  // Project filters
+  $$('.filter').forEach(button => button.addEventListener('click', () => {
+    $$('.filter').forEach(b => b.classList.toggle('active', b === button));
+    const filter = button.dataset.filter;
+    $$('.project').forEach(card => card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter));
+  }));
 
-// Bangladesh live clock and date (Asia/Dhaka, UTC+6)
-const DHAKA_TIME_ZONE = 'Asia/Dhaka';
-const clockElement = document.getElementById('liveClock');
-const ampmElement = document.getElementById('liveAmPm');
-const dateElement = document.getElementById('liveDate');
+  // Scroll progress, back-to-top, active navigation
+  const progress = $('#scrollProgress'), backTop = $('#backToTop');
+  const sections = $$('main section[id]'), navLinks = $$('#navLinks a');
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    backTop.classList.toggle('visible', scrollY > 450);
+    let current = 'home';
+    sections.forEach(section => { if (scrollY >= section.offsetTop - 150) current = section.id; });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  backTop.addEventListener('click', () => scrollTo({top:0,behavior:'smooth'}));
 
-const clockFormatter = new Intl.DateTimeFormat('en-GB', {
-    timeZone: DHAKA_TIME_ZONE,
-    hour: '2-digit', minute: '2-digit', second: '2-digit',
-    hour12: true
-});
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: DHAKA_TIME_ZONE,
-    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-});
-const datePartsFormatter = new Intl.DateTimeFormat('en-US', {
-    timeZone: DHAKA_TIME_ZONE,
-    year: 'numeric', month: 'numeric', day: 'numeric'
-});
+  // Reveal animations
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('shown'); observer.unobserve(entry.target); }
+    }), {threshold:.12});
+    $$('.reveal').forEach(el => observer.observe(el));
+  } else $$('.reveal').forEach(el => el.classList.add('shown'));
 
-function getDhakaNow() {
-    const parts = datePartsFormatter.formatToParts(new Date());
-    const getPart = type => Number(parts.find(part => part.type === type).value);
-    return {
-        year: getPart('year'),
-        month: getPart('month') - 1,
-        day: getPart('day')
-    };
-}
-
-function updateClock() {
+  // Bangladesh time and calendar
+  const tz = 'Asia/Dhaka';
+  const clockFmt = new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  const dateFmt = new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const dateParts = new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'});
+  function dhakaToday() {
+    const p = Object.fromEntries(dateParts.formatToParts(new Date()).map(x=>[x.type,x.value]));
+    return {year:+p.year,month:+p.month-1,day:+p.day};
+  }
+  function updateClock() {
     const now = new Date();
-    const timeParts = clockFormatter.formatToParts(now);
-    const getTimePart = type => timeParts.find(part => part.type === type)?.value || '';
+    $('#liveClock').textContent = clockFmt.format(now);
+    $('#liveAmPm').textContent = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:true}).formatToParts(now).find(x=>x.type==='dayPeriod').value.toUpperCase();
+    $('#liveDate').textContent = dateFmt.format(now);
+    $('#copyrightYear').textContent = dhakaToday().year;
+  }
+  updateClock(); setInterval(updateClock,1000);
+  let today=dhakaToday(), viewYear=today.year, viewMonth=today.month;
+  function renderCalendar() {
+    $('#calendarMonth').textContent = new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(viewYear,viewMonth,1)));
+    const grid=$('#calendarDays'); grid.innerHTML='';
+    const first=new Date(Date.UTC(viewYear,viewMonth,1)).getUTCDay();
+    const count=new Date(Date.UTC(viewYear,viewMonth+1,0)).getUTCDate();
+    for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='day empty';grid.append(blank);}
+    for(let d=1;d<=count;d++){const cell=document.createElement('span');cell.className='day';cell.textContent=d;
+      if(viewYear===today.year&&viewMonth===today.month&&d===today.day){cell.classList.add('today');cell.setAttribute('aria-label','Today');}
+      grid.append(cell);}
+  }
+  function changeMonth(n){const d=new Date(Date.UTC(viewYear,viewMonth+n,1));viewYear=d.getUTCFullYear();viewMonth=d.getUTCMonth();renderCalendar();}
+  $('#prevMonth').addEventListener('click',()=>changeMonth(-1));
+  $('#nextMonth').addEventListener('click',()=>changeMonth(1));
+  $('#todayButton').addEventListener('click',()=>{today=dhakaToday();viewYear=today.year;viewMonth=today.month;renderCalendar();});
+  renderCalendar();
 
-    if (clockElement) {
-        clockElement.textContent = `${getTimePart('hour')}:${getTimePart('minute')}:${getTimePart('second')}`;
-    }
-    if (ampmElement) {
-        ampmElement.textContent = getTimePart('dayPeriod').toUpperCase();
-    }
-    if (dateElement) {
-        dateElement.textContent = dateFormatter.format(now);
-        dateElement.style.display = 'block';
-        dateElement.style.visibility = 'visible';
-    }
-}
-
-updateClock();
-setInterval(updateClock, 1000);
-
-// Calendar follows Bangladesh's current date.
-let visibleYear;
-let visibleMonth;
-let todayBD = getDhakaNow();
-visibleYear = todayBD.year;
-visibleMonth = todayBD.month;
-
-const monthFormatter = new Intl.DateTimeFormat('en-US', {
-    month: 'long', year: 'numeric', timeZone: 'UTC'
-});
-
-function renderCalendar() {
-    const monthTitle = document.getElementById('calendarMonth');
-    const daysContainer = document.getElementById('calendarDays');
-    if (!monthTitle || !daysContainer) return;
-
-    monthTitle.textContent = monthFormatter.format(new Date(Date.UTC(visibleYear, visibleMonth, 1)));
-    daysContainer.innerHTML = '';
-
-    const firstDay = new Date(Date.UTC(visibleYear, visibleMonth, 1)).getUTCDay();
-    const daysInMonth = new Date(Date.UTC(visibleYear, visibleMonth + 1, 0)).getUTCDate();
-
-    for (let i = 0; i < firstDay; i++) {
-        const blank = document.createElement('span');
-        blank.className = 'calendar-day empty';
-        blank.setAttribute('aria-hidden', 'true');
-        daysContainer.appendChild(blank);
-    }
-
-    for (let day = 1; day <= daysInMonth; day++) {
-        const cell = document.createElement('span');
-        cell.className = 'calendar-day';
-        cell.textContent = String(day);
-        if (visibleYear === todayBD.year && visibleMonth === todayBD.month && day === todayBD.day) {
-            cell.classList.add('today');
-            cell.setAttribute('aria-label', `Today, ${day}`);
-        }
-        daysContainer.appendChild(cell);
-    }
-}
-
-function changeMonth(amount) {
-    const next = new Date(Date.UTC(visibleYear, visibleMonth + amount, 1));
-    visibleYear = next.getUTCFullYear();
-    visibleMonth = next.getUTCMonth();
-    renderCalendar();
-}
-
-document.getElementById('prevMonth')?.addEventListener('click', () => changeMonth(-1));
-document.getElementById('nextMonth')?.addEventListener('click', () => changeMonth(1));
-document.getElementById('todayButton')?.addEventListener('click', () => {
-    todayBD = getDhakaNow();
-    visibleYear = todayBD.year;
-    visibleMonth = todayBD.month;
-    renderCalendar();
-});
-renderCalendar();
-
-// Footer year
-const yearElement = document.getElementById('copyrightYear');
-if (yearElement) yearElement.textContent = getDhakaNow().year;
+  // Contact form: safely compose a mailto message (no fake server submission)
+  $('#contactForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent(data.get('subject'));
+    const body = encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message'));
+    $('#formNote').textContent = 'Your email app should open with the message ready. Please review and press Send there.';
+    location.href = 'mailto:sawonbaidya87@gmail.com?subject='+subject+'&body='+body;
+  });
+})();
 </script>
-
 </body>
 </html>
