@@ -577,171 +577,95 @@ document.addEventListener("keydown", function(e) {
 
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
 
-    const clock = document.getElementById("liveClock");
-    const ampm = document.getElementById("liveAmPm");
-    const date = document.getElementById("liveDate");
+<script>
+function updateBangladeshClock() {
+    const now = new Date();
 
-    const monthTitle = document.getElementById("calendarMonth");
-    const calendarDays = document.getElementById("calendarDays");
+    const options = {
+        timeZone: "Asia/Dhaka",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    };
 
-    const zone = "Asia/Dhaka";
+    const time = new Intl.DateTimeFormat("en-US", options).format(now);
 
-    function getParts() {
-        const parts = new Intl.DateTimeFormat("en-US", {
-            timeZone: zone,
-            year: "numeric",
-            month: "numeric",
-            day: "numeric"
-        }).formatToParts(new Date());
+    document.getElementById("liveClock").textContent = time;
 
-        const result = {};
+    document.getElementById("liveAmPm").textContent =
+        "BANGLADESH TIME";
 
-        parts.forEach(p => {
-            result[p.type] = Number(p.value);
-        });
-
-        return result;
-    }
-
-    // LIVE DIGITAL CLOCK
-    function updateClock() {
-
-        const now = new Date();
-
-        const time = new Intl.DateTimeFormat("en-US", {
-            timeZone: zone,
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: true
-        }).formatToParts(now);
-
-        let hour = "";
-        let minute = "";
-        let second = "";
-        let period = "";
-
-        time.forEach(p => {
-            if (p.type === "hour") hour = p.value;
-            if (p.type === "minute") minute = p.value;
-            if (p.type === "second") second = p.value;
-            if (p.type === "dayPeriod") period = p.value;
-        });
-
-        clock.textContent = `${hour}:${minute}:${second}`;
-        ampm.textContent = period.toUpperCase() + " | BANGLADESH TIME";
-
-        date.textContent = new Intl.DateTimeFormat("bn-BD", {
-            timeZone: zone,
+    document.getElementById("liveDate").textContent =
+        new Intl.DateTimeFormat("bn-BD", {
+            timeZone: "Asia/Dhaka",
             weekday: "long",
             day: "numeric",
             month: "long",
             year: "numeric"
         }).format(now);
+}
+
+function updateCalendar() {
+    const now = new Date();
+
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Dhaka",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric"
+    }).formatToParts(now);
+
+    const p = {};
+    parts.forEach(x => p[x.type] = Number(x.value));
+
+    const year = p.year;
+    const month = p.month - 1;
+
+    document.getElementById("calendarMonth").textContent =
+        new Intl.DateTimeFormat("bn-BD", {
+            month: "long",
+            year: "numeric"
+        }).format(new Date(year, month, 1));
+
+    const days = document.getElementById("calendarDays");
+    days.innerHTML = "";
+
+    const first = new Date(year, month, 1).getDay();
+    const total = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < first; i++) {
+        const empty = document.createElement("div");
+        empty.className = "calendar-day empty";
+        days.appendChild(empty);
     }
 
-    // LIVE CALENDAR
-    let today = getParts();
+    for (let d = 1; d <= total; d++) {
+        const cell = document.createElement("div");
+        cell.className = "calendar-day";
+        cell.textContent = d;
 
-    let year = today.year;
-    let month = today.month - 1;
-
-    function renderCalendar() {
-
-        today = getParts();
-
-        monthTitle.textContent =
-            new Date(year, month, 1).toLocaleDateString("bn-BD", {
-                month: "long",
-                year: "numeric"
-            });
-
-        calendarDays.innerHTML = "";
-
-        const firstDay = new Date(year, month, 1).getDay();
-
-        const totalDays = new Date(year, month + 1, 0).getDate();
-
-        for (let i = 0; i < firstDay; i++) {
-
-            const empty = document.createElement("div");
-            empty.className = "calendar-day empty";
-
-            calendarDays.appendChild(empty);
+        if (d === p.day) {
+            cell.classList.add("today");
         }
 
-        for (let d = 1; d <= totalDays; d++) {
-
-            const cell = document.createElement("div");
-
-            cell.className = "calendar-day";
-
-            cell.textContent =
-                new Intl.NumberFormat("bn-BD").format(d);
-
-            if (
-                d === today.day &&
-                month === today.month - 1 &&
-                year === today.year
-            ) {
-                cell.classList.add("today");
-            }
-
-            calendarDays.appendChild(cell);
-        }
+        days.appendChild(cell);
     }
+}
 
-    // PREVIOUS MONTH
-    document.getElementById("prevMonth").onclick = function () {
+document.addEventListener("DOMContentLoaded", function () {
 
-        month--;
+    updateBangladeshClock();
+    updateCalendar();
 
-        if (month < 0) {
-            month = 11;
-            year--;
-        }
+    setInterval(updateBangladeshClock, 1000);
 
-        renderCalendar();
-    };
-
-    // NEXT MONTH
-    document.getElementById("nextMonth").onclick = function () {
-
-        month++;
-
-        if (month > 11) {
-            month = 0;
-            year++;
-        }
-
-        renderCalendar();
-    };
-
-    // GO TO TODAY
-    document.getElementById("todayButton").onclick = function () {
-
-        const t = getParts();
-
-        year = t.year;
-        month = t.month - 1;
-
-        renderCalendar();
-    };
-
-    // INITIALIZE
-    updateClock();
-    renderCalendar();
-
-    // UPDATE EVERY SECOND
-    setInterval(updateClock, 1000);
+    document.getElementById("todayButton").onclick = updateCalendar;
 
 });
 </script>
-</body>
-</html>
-
 
 </body>
 </html>
+
