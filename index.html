@@ -11,7 +11,7 @@
 
     <title>Sawon Baidya | AI & Technology Portfolio</title>
 
-    <link rel="stylesheet" href="./style.css?v=6">
+    <link rel="stylesheet" href="./style.css?v=7">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -57,6 +57,7 @@
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
+            <li><a href="#live-time">Live Time</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -286,7 +287,8 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 
             <a href="https://sawon22-tech.github.io"
             target="_blank" rel="noopener noreferrer">
-                Visit Website <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                Visit Website
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
 
         </div>
@@ -315,41 +317,56 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 <section class="section live-section" id="live-time">
 
     <div class="live-heading">
+
         <span class="section-tag">REAL TIME</span>
+
         <h2>Live Time & Calendar</h2>
+
         <p>Stay connected with the present moment.</p>
+
     </div>
 
     <div class="live-grid">
 
         <!-- DIGITAL CLOCK -->
         <div class="live-card clock-card">
+
             <div class="live-card-icon">◷</div>
+
             <span class="live-label">DIGITAL CLOCK</span>
 
             <div id="liveClock">00:00:00</div>
 
             <div id="liveAmPm">AM</div>
+
             <div id="liveDate">Loading date...</div>
 
             <div class="timezone">
                 🌐 Bangladesh Standard Time (UTC+6)
             </div>
+
         </div>
 
         <!-- CALENDAR -->
         <div class="live-card calendar-card">
 
             <div class="calendar-top">
+
                 <div>
                     <span class="live-label">LIVE CALENDAR</span>
-                    <h3 id="calendarMonth">Month 2026</h3>
+                    <h3 id="calendarMonth">Loading...</h3>
                 </div>
 
                 <div class="calendar-buttons">
-                    <button id="prevMonth" aria-label="Previous month">‹</button>
-                    <button id="nextMonth" aria-label="Next month">›</button>
+
+                    <button id="prevMonth"
+                    aria-label="Previous month">‹</button>
+
+                    <button id="nextMonth"
+                    aria-label="Next month">›</button>
+
                 </div>
+
             </div>
 
             <div class="calendar-weekdays">
@@ -365,13 +382,19 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
             <div id="calendarDays" class="calendar-days"></div>
 
             <div class="calendar-footer">
+
                 <span class="today-dot"></span>
+
                 Today
+
                 <button id="todayButton">Go to Today</button>
+
             </div>
 
         </div>
+
     </div>
+
 </section>
 
 <!-- CONTACT SECTION -->
@@ -388,13 +411,14 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 
     <div class="contact-buttons">
 
-        <!-- Replace the email address with your real email -->
-        <a href="mailto:your-email@example.com" class="btn">
+        <a href="mailto:sawonbaidya87@gmail.com" class="btn">
+
             <i class="fa-solid fa-envelope"></i>
             Email Me
+
         </a>
 
-        <a href="https://github.com/hasawon22-tech"
+        <a href="https://github.com/sawon22-tech"
         target="_blank" rel="noopener noreferrer"
         class="btn btn-explore">
 
@@ -413,7 +437,8 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 <footer>
 
     <p>
-        © 2026 Sawon Baidya. All Rights Reserved.
+        © <span id="footerYear">2026</span>
+        Sawon Baidya. All Rights Reserved.
     </p>
 
     <a href="#home" class="back-to-top"
@@ -425,10 +450,12 @@ role="dialog" aria-modal="true" aria-labelledby="popupTitle">
 
 </footer>
 
-<!-- JAVASCRIPT -->
+<!-- ALL JAVASCRIPT -->
 <script>
 
-// TYPING ANIMATION
+// =================================
+// 1. TYPING ANIMATION
+// =================================
 
 const words = [
     "Artificial Intelligence",
@@ -444,47 +471,52 @@ let deleting = false;
 function typeEffect() {
 
     const typing = document.getElementById("typing");
+
+    if (!typing) return;
+
     const currentWord = words[wordIndex];
 
     if (!deleting) {
 
         typing.textContent =
-        currentWord.substring(0, charIndex + 1);
+            currentWord.substring(0, charIndex + 1);
 
         charIndex++;
 
         if (charIndex === currentWord.length) {
 
             deleting = true;
-            setTimeout(typeEffect, 1500);
-            return;
 
+            setTimeout(typeEffect, 1500);
+
+            return;
         }
 
     } else {
 
         typing.textContent =
-        currentWord.substring(0, charIndex - 1);
+            currentWord.substring(0, charIndex - 1);
 
         charIndex--;
 
         if (charIndex === 0) {
 
             deleting = false;
+
             wordIndex = (wordIndex + 1) % words.length;
 
         }
-
     }
 
     setTimeout(typeEffect, deleting ? 50 : 100);
-
 }
 
 typeEffect();
 
 
-// SKILL POPUP
+// =================================
+// 2. SKILL POPUP
+// =================================
 
 const skillDescriptions = {
 
@@ -495,7 +527,7 @@ const skillDescriptions = {
     "Knowledge of electronic components, circuit fundamentals and basic electronic concepts.",
 
     "Artificial Intelligence":
-    "Exploring artificial intelligence, AI tools, applications and emerging developments.",
+    "Exploring AI technologies and their applications.",
 
     "Computer Skills":
     "Computer operation, internet browsing and digital communication.",
@@ -512,20 +544,18 @@ function openSkill(name) {
     document.getElementById("popupTitle").textContent = name;
 
     document.getElementById("popupMessage").textContent =
-    skillDescriptions[name] || "More information coming soon.";
+        skillDescriptions[name] || "More information coming soon.";
 
     document.getElementById("skillPopup").style.display = "flex";
-
 }
 
 function closeSkill() {
 
     document.getElementById("skillPopup").style.display = "none";
-
 }
 
 
-// CLOSE POPUP WHEN CLICKING OUTSIDE
+// CLOSE POPUP OUTSIDE CLICK
 
 document.getElementById("skillPopup")
 .addEventListener("click", function(e) {
@@ -537,9 +567,12 @@ document.getElementById("skillPopup")
 });
 
 
-// MOBILE NAVIGATION
+// =================================
+// 3. MOBILE NAVIGATION
+// =================================
 
 const menuToggle = document.getElementById("menuToggle");
+
 const navLinks = document.getElementById("navLinks");
 
 menuToggle.addEventListener("click", function() {
@@ -549,7 +582,7 @@ menuToggle.addEventListener("click", function() {
 });
 
 
-// CLOSE MOBILE MENU AFTER CLICKING A LINK
+// CLOSE MOBILE MENU AFTER CLICK
 
 document.querySelectorAll("#navLinks a").forEach(link => {
 
@@ -562,7 +595,9 @@ document.querySelectorAll("#navLinks a").forEach(link => {
 });
 
 
-// CLOSE POPUP WITH ESCAPE KEY
+// =================================
+// 4. ESCAPE KEY
+// =================================
 
 document.addEventListener("keydown", function(e) {
 
@@ -572,100 +607,250 @@ document.addEventListener("keydown", function(e) {
 
 });
 
-</script>
+
+// =================================
+// 5. BANGLADESH LIVE CLOCK
+// =================================
+
+const TIME_ZONE = "Asia/Dhaka";
+
+function getBangladeshDate() {
+
+    const parts = new Intl.DateTimeFormat("en-US", {
+
+        timeZone: TIME_ZONE,
+        year: "numeric",
+        month: "numeric",
+        day: "numeric"
+
+    }).formatToParts(new Date());
+
+    const result = {};
+
+    parts.forEach(part => {
+        result[part.type] = Number(part.value);
+    });
+
+    return result;
+}
 
 
-
-<script>
-
-<script>
 function updateBangladeshClock() {
+
     const now = new Date();
 
-    const options = {
-        timeZone: "Asia/Dhaka",
+    const parts = new Intl.DateTimeFormat("en-US", {
+
+        timeZone: TIME_ZONE,
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
         hour12: true
-    };
 
-    const time = new Intl.DateTimeFormat("en-US", options).format(now);
+    }).formatToParts(now);
 
-    document.getElementById("liveClock").textContent = time;
+    const time = {};
+
+    parts.forEach(part => {
+        time[part.type] = part.value;
+    });
+
+    document.getElementById("liveClock").textContent =
+        `${time.hour}:${time.minute}:${time.second}`;
 
     document.getElementById("liveAmPm").textContent =
-        "BANGLADESH TIME";
+        time.dayPeriod;
 
     document.getElementById("liveDate").textContent =
+
         new Intl.DateTimeFormat("bn-BD", {
-            timeZone: "Asia/Dhaka",
+
+            timeZone: TIME_ZONE,
             weekday: "long",
             day: "numeric",
             month: "long",
             year: "numeric"
+
         }).format(now);
+
+    // Update footer year using Bangladesh time
+    document.getElementById("footerYear").textContent =
+        getBangladeshDate().year;
 }
 
-function updateCalendar() {
-    const now = new Date();
 
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Asia/Dhaka",
-        year: "numeric",
-        month: "numeric",
-        day: "numeric"
-    }).formatToParts(now);
+// =================================
+// 6. LIVE CALENDAR
+// =================================
 
-    const p = {};
-    parts.forEach(x => p[x.type] = Number(x.value));
+let calendarYear;
+let calendarMonth;
 
-    const year = p.year;
-    const month = p.month - 1;
+function renderCalendar() {
 
-    document.getElementById("calendarMonth").textContent =
+    const today = getBangladeshDate();
+
+    if (calendarYear === undefined) {
+
+        calendarYear = today.year;
+
+        calendarMonth = today.month - 1;
+    }
+
+    const monthTitle = document.getElementById("calendarMonth");
+
+    const calendarDays = document.getElementById("calendarDays");
+
+    // Month name
+
+    monthTitle.textContent =
+
         new Intl.DateTimeFormat("bn-BD", {
+
+            timeZone: "UTC",
             month: "long",
             year: "numeric"
-        }).format(new Date(year, month, 1));
 
-    const days = document.getElementById("calendarDays");
-    days.innerHTML = "";
+        }).format(
+            new Date(Date.UTC(calendarYear, calendarMonth, 1))
+        );
 
-    const first = new Date(year, month, 1).getDay();
-    const total = new Date(year, month + 1, 0).getDate();
+    // Clear calendar
 
-    for (let i = 0; i < first; i++) {
+    calendarDays.innerHTML = "";
+
+    // First weekday of month
+
+    const firstDay = new Date(
+
+        Date.UTC(calendarYear, calendarMonth, 1)
+
+    ).getUTCDay();
+
+    // Total days
+
+    const totalDays = new Date(
+
+        Date.UTC(calendarYear, calendarMonth + 1, 0)
+
+    ).getUTCDate();
+
+
+    // Empty cells
+
+    for (let i = 0; i < firstDay; i++) {
+
         const empty = document.createElement("div");
+
         empty.className = "calendar-day empty";
-        days.appendChild(empty);
+
+        calendarDays.appendChild(empty);
     }
 
-    for (let d = 1; d <= total; d++) {
-        const cell = document.createElement("div");
-        cell.className = "calendar-day";
-        cell.textContent = d;
 
-        if (d === p.day) {
+    // Calendar dates
+
+    for (let day = 1; day <= totalDays; day++) {
+
+        const cell = document.createElement("div");
+
+        cell.className = "calendar-day";
+
+        cell.textContent =
+
+            new Intl.NumberFormat("bn-BD").format(day);
+
+
+        // Highlight today's date
+
+        if (
+
+            day === today.day &&
+            calendarMonth === today.month - 1 &&
+            calendarYear === today.year
+
+        ) {
+
             cell.classList.add("today");
+
         }
 
-        days.appendChild(cell);
+        calendarDays.appendChild(cell);
     }
+
 }
 
-document.addEventListener("DOMContentLoaded", function () {
 
-    updateBangladeshClock();
-    updateCalendar();
+// =================================
+// 7. PREVIOUS MONTH
+// =================================
 
-    setInterval(updateBangladeshClock, 1000);
+document.getElementById("prevMonth").addEventListener("click", function() {
 
-    document.getElementById("todayButton").onclick = updateCalendar;
+    calendarMonth--;
+
+    if (calendarMonth < 0) {
+
+        calendarMonth = 11;
+
+        calendarYear--;
+
+    }
+
+    renderCalendar();
 
 });
+
+
+// =================================
+// 8. NEXT MONTH
+// =================================
+
+document.getElementById("nextMonth").addEventListener("click", function() {
+
+    calendarMonth++;
+
+    if (calendarMonth > 11) {
+
+        calendarMonth = 0;
+
+        calendarYear++;
+
+    }
+
+    renderCalendar();
+
+});
+
+
+// =================================
+// 9. GO TO TODAY
+// =================================
+
+document.getElementById("todayButton").addEventListener("click", function() {
+
+    const today = getBangladeshDate();
+
+    calendarYear = today.year;
+
+    calendarMonth = today.month - 1;
+
+    renderCalendar();
+
+});
+
+
+// =================================
+// 10. INITIALIZE CLOCK & CALENDAR
+// =================================
+
+updateBangladeshClock();
+
+renderCalendar();
+
+setInterval(updateBangladeshClock, 1000);
+
 </script>
 
 </body>
 </html>
-
