@@ -230,3 +230,17 @@ html[data-theme=light]{color-scheme:light;--bg:#f2f5fb;--bg2:#e8eef8;--panel:rgb
     gap: 8px;
   }
 }
+
+#globe-section .globe-panel {
+    min-height: 400px;
+    position: relative;
+    overflow: hidden;
+}
+
+#techGlobe {
+    width: 100%;
+    height: 400px;
+    min-height: 400px;
+    display: block;
+    position: relative;
+}
