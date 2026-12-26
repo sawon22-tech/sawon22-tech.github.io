@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="./style.css?v=9">
+<link rel="stylesheet" href="./style.css?v=10">
 </head>
 <body>
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grid-bg"></div>
@@ -17,12 +17,10 @@
 
 <header class="header">
   <nav class="nav container">
-    <a class="brand" href="#home">
-    <img src="logo.png" alt="Sawon Baidya">
-</a>
+    <a class="brand" href="#home"><span class="brand-icon">S<span>.</span></span> SAWON BAIDYA</a>
     <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#certificates">Certificates</a><a href="#github">GitHub</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
     </div>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme"><i class="fa-solid fa-sun"></i></button>
   </nav>
@@ -130,8 +128,41 @@
   </div>
 </section>
 
+<!-- NEW: GITHUB LIVE PROFILE -->
+<section class="section container" id="github">
+  <div class="section-head reveal"><span class="kicker">07 / OPEN SOURCE</span><h2>GitHub <em>activity.</em></h2><p>Live public profile statistics from GitHub. Data is loaded directly from the public GitHub API.</p></div>
+  <div class="github-grid">
+    <article class="panel github-profile reveal"><div class="github-avatar"><img id="githubAvatar" src="https://github.com/sawon22-tech.png" alt="Sawon Baidya GitHub avatar" loading="lazy"></div><div><span class="time-label">GITHUB PROFILE</span><h3 id="githubName">Sawon Baidya</h3><p id="githubBio">Loading public profile…</p><a class="project-link" href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer">View GitHub profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
+    <div class="github-stats">
+      <article class="panel github-stat reveal"><i class="fa-solid fa-book-open"></i><small>PUBLIC REPOSITORIES</small><strong id="repoCount">—</strong></article>
+      <article class="panel github-stat reveal"><i class="fa-solid fa-users"></i><small>FOLLOWERS</small><strong id="followerCount">—</strong></article>
+      <article class="panel github-stat reveal"><i class="fa-solid fa-user-plus"></i><small>FOLLOWING</small><strong id="followingCount">—</strong></article>
+      <article class="panel github-stat reveal"><i class="fa-solid fa-star"></i><small>PUBLIC STARS</small><strong id="starCount">—</strong></article>
+    </div>
+    <p class="github-status" id="githubStatus" aria-live="polite">Connecting to GitHub…</p>
+  </div>
+</section>
+
+<!-- NEW: INTERACTIVE 3D TECHNOLOGY GLOBE -->
+<section class="section container" id="globe-section">
+  <div class="section-head reveal"><span class="kicker">08 / CONNECTED WORLD</span><h2>Technology <em>without borders.</em></h2><p>Explore a lightweight interactive 3D globe. Drag to rotate and scroll to zoom.</p></div>
+  <div class="panel globe-panel reveal"><div id="techGlobe" role="img" aria-label="Interactive 3D globe showing global technology connections"></div><div class="globe-caption"><span><i class="fa-solid fa-circle-nodes"></i> GLOBAL CONNECTIONS</span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div></div>
+</section>
+
+<!-- NEW: INTERACTIVE TERMINAL -->
+<section class="section container" id="terminal">
+  <div class="section-head reveal"><span class="kicker">09 / DEVELOPER CONSOLE</span><h2>Explore my <em>terminal.</em></h2><p>Try a command to learn more about my background, skills and projects.</p></div>
+  <div class="panel terminal-window reveal"><div class="terminal-top"><div class="window-dots"><i></i><i></i><i></i></div><span>SAWON@PORTFOLIO:~</span><button id="terminalClear" type="button">CLEAR</button></div><div class="terminal-output" id="terminalOutput" aria-live="polite"><p class="terminal-muted">Welcome. Type <b>help</b> to see available commands.</p></div><form id="terminalForm" class="terminal-input-row"><label for="terminalInput">sawon@portfolio:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="type a command…" aria-label="Terminal command"><button type="submit" aria-label="Run command"><i class="fa-solid fa-arrow-right"></i></button></form><div class="terminal-hints"><button type="button" data-command="help">help</button><button type="button" data-command="about">about</button><button type="button" data-command="skills">skills</button><button type="button" data-command="projects">projects</button><button type="button" data-command="contact">contact</button></div></div>
+</section>
+
+<!-- NEW: DIGITAL RESUME -->
+<section class="section container" id="resume">
+  <div class="section-head reveal"><span class="kicker">10 / PROFESSIONAL PROFILE</span><h2>Digital <em>resume.</em></h2><p>A convenient way to preview or download my CV.</p></div>
+  <div class="panel resume-panel reveal"><div class="resume-copy"><div class="icon-box"><i class="fa-solid fa-file-pdf"></i></div><h3>Sawon Baidya</h3><p>Electrical & Electronic Engineering graduate · AI and technology enthusiast</p><div class="resume-actions"><a class="btn btn-primary" href="cv.pdf" target="_blank" rel="noopener">Preview CV <i class="fa-regular fa-eye"></i></a><a class="btn btn-outline" href="cv.pdf" download>Download PDF <i class="fa-solid fa-download"></i></a></div><small>Uses the existing <code>cv.pdf</code> file in your website repository.</small></div><div class="resume-preview"><iframe src="cv.pdf#toolbar=0&navpanes=0" title="Sawon Baidya CV preview" loading="lazy"></iframe><div class="resume-fallback">If the preview does not load, use the Preview CV or Download PDF link.</div></div></div>
+</section>
+
 <section class="section container" id="contact">
-  <div class="section-head reveal"><span class="kicker">07 / GET IN TOUCH</span><h2>Have an idea? <em>Let's talk.</em></h2><p>Interested in technology, collaboration or simply want to say hello? Send me a message.</p></div>
+  <div class="section-head reveal"><span class="kicker">11 / GET IN TOUCH</span><h2>Have an idea? <em>Let's talk.</em></h2><p>Interested in technology, collaboration or simply want to say hello? Send me a message.</p></div>
   <div class="contact-grid">
     <article class="panel contact-info reveal"><div class="icon-box"><i class="fa-regular fa-paper-plane"></i></div><h3>Let's create something meaningful.</h3><p>I'm always interested in learning, exchanging ideas and connecting with people who are passionate about technology.</p><a href="mailto:sawonbaidya87@gmail.com"><i class="fa-regular fa-envelope"></i> sawonbaidya87@gmail.com</a><a href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> github.com/sawon22-tech</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a></article>
     <form class="panel contact-form reveal" id="contactForm">
@@ -148,6 +179,12 @@
 
 <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-icon">S<span>.</span></span> SAWON BAIDYA</a><p>Designed with curiosity & a love for technology.</p><span>© <span id="copyrightYear"></span> Sawon Baidya</span></div></footer>
 <button class="back-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- NEW: FLOATING AI-STYLE PERSONAL ASSISTANT (LOCAL FAQ, NO API KEY REQUIRED) -->
+<div class="assistant-launcher-wrap"><button class="assistant-launcher" id="assistantLauncher" aria-label="Open Sawon personal assistant" aria-expanded="false"><i class="fa-solid fa-robot"></i><span>Ask Sawon AI</span><b></b></button></div>
+<section class="assistant-panel" id="assistantPanel" aria-label="Sawon personal assistant" aria-hidden="true"><div class="assistant-head"><div class="assistant-avatar"><i class="fa-solid fa-robot"></i></div><div><strong>Sawon's Assistant</strong><small><span></span> Online · Portfolio guide</small></div><button id="assistantClose" aria-label="Close assistant"><i class="fa-solid fa-xmark"></i></button></div><div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="assistant-message bot">Hi! I'm Sawon's portfolio assistant. Ask me about his education, skills, projects, GitHub or contact details.</div></div><div class="assistant-suggestions"><button type="button" data-question="Tell me about Sawon">About</button><button type="button" data-question="What are his skills?">Skills</button><button type="button" data-question="How can I contact him?">Contact</button></div><form id="assistantForm" class="assistant-form"><input id="assistantInput" maxlength="240" placeholder="Ask a question…" aria-label="Ask the assistant" required><button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button></form><p class="assistant-disclaimer">Demo assistant · answers from this portfolio only</p></section>
+<div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
 
 <script>
 (() => {
@@ -271,5 +308,7 @@
   });
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
+<script src="./upgrade.js?v=1" defer></script>
 </body>
 </html>
