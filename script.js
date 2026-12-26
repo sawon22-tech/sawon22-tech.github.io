@@ -504,4 +504,42 @@
 
   console.log("Portfolio JavaScript loaded successfully.");
 
+  // ===== RANDOM TECHNOLOGY FACTS =====
+
+  const techFacts = [
+    "AI systems can recognize patterns in large amounts of data.",
+    "Robots can use sensors to understand their surroundings.",
+    "The internet connects billions of devices around the world.",
+    "Machine Learning is an important branch of Artificial Intelligence.",
+    "Quantum computing uses principles of quantum mechanics.",
+    "Computer vision helps machines interpret images and videos.",
+    "Renewable energy technology is transforming electricity generation.",
+    "Cloud computing allows people to access computing resources online.",
+    "Modern microprocessors contain billions of transistors.",
+    "Cybersecurity helps protect digital information and systems."
+  ];
+
+  const factElement = document.getElementById("techFact");
+  const factButton = document.getElementById("newTechFact");
+
+  if (factElement && factButton) {
+    let previousFact = -1;
+
+    factButton.addEventListener("click", () => {
+      let nextFact;
+
+      do {
+        nextFact = Math.floor(Math.random() * techFacts.length);
+      } while (nextFact === previousFact);
+
+      previousFact = nextFact;
+      factElement.style.opacity = "0";
+
+      setTimeout(() => {
+        factElement.textContent = techFacts[nextFact];
+        factElement.style.opacity = "1";
+      }, 180);
+    });
+  }
+
 })();
