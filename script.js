@@ -168,6 +168,6 @@ if (container && typeof Globe !== "undefined") {
   container.textContent = "3D Globe library could not be loaded.";
 }
 
-})(); // Globe বন্ধ
+
 
 })(); // Main script বন্ধ
