@@ -188,5 +188,6 @@
   resize();
   window.addEventListener("resize", resize);
   draw();
-})();
-})();
+})(); // Globe বন্ধ
+
+})(); // Main script বন্ধ
