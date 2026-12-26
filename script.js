@@ -80,114 +80,94 @@
   
  
 // =====================================
-// 3. TECHNOLOGY GLOBE
+
 // =====================================
-(() => {
-  const container = document.getElementById("techGlobe");
-  if (!container) return;
+// 3. REALISTIC 3D TECHNOLOGY GLOBE
+// =====================================
+
+const container = document.getElementById("techGlobe");
+
+if (container && typeof Globe !== "undefined") {
 
   container.innerHTML = "";
 
-  const canvas = document.createElement("canvas");
-  canvas.style.width = "100%";
-  canvas.style.height = "400px";
-  canvas.style.display = "block";
-  container.appendChild(canvas);
+  const earth = Globe()(container)
+    .globeImageUrl(
+      "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
+    )
+    .bumpImageUrl(
+      "https://unpkg.com/three-globe/example/img/earth-topology.png"
+    )
+    .backgroundColor("rgba(0,0,0,0)")
+    .showAtmosphere(true)
+    .atmosphereColor("#36aaff")
+    .atmosphereAltitude(0.18)
 
-  const ctx = canvas.getContext("2d");
+    // Glowing connection points
+    .pointsData([
+      { lat: 23.81, lng: 90.41, name: "Dhaka" },
+      { lat: 40.71, lng: -74.00, name: "New York" },
+      { lat: 51.50, lng: -0.12, name: "London" },
+      { lat: 35.67, lng: 139.65, name: "Tokyo" },
+      { lat: 1.35, lng: 103.81, name: "Singapore" },
+      { lat: 28.61, lng: 77.20, name: "Delhi" },
+      { lat: -33.86, lng: 151.20, name: "Sydney" },
+      { lat: 37.77, lng: -122.41, name: "San Francisco" }
+    ])
+    .pointLat("lat")
+    .pointLng("lng")
+    .pointColor(() => "#42c8ff")
+    .pointAltitude(0.02)
+    .pointRadius(0.45)
+    .pointsMerge(true)
 
-  if (!ctx) {
-    container.textContent = "Globe could not be loaded.";
-    return;
+    // Global network connections
+    .arcsData([
+      { startLat: 23.81, startLng: 90.41, endLat: 51.50, endLng: -0.12 },
+      { startLat: 23.81, startLng: 90.41, endLat: 35.67, endLng: 139.65 },
+      { startLat: 23.81, startLng: 90.41, endLat: 40.71, endLng: -74.00 },
+      { startLat: 51.50, startLng: -0.12, endLat: 37.77, endLng: -122.41 },
+      { startLat: 1.35, startLng: 103.81, endLat: -33.86, endLng: 151.20 },
+      { startLat: 28.61, startLng: 77.20, endLat: 1.35, endLng: 103.81 }
+    ])
+    .arcColor(() => ["#35cfff", "#8a65ff"])
+    .arcAltitude(0.25)
+    .arcStroke(0.7)
+    .arcDashLength(0.45)
+    .arcDashGap(0.25)
+    .arcDashAnimateTime(1800);
+
+  // Globe size
+  function resizeEarth() {
+    const width = container.clientWidth;
+    earth.width(width);
+    earth.height(400);
   }
 
-  let angle = 0;
-  let zoom = 1;
-  let dragging = false;
-  let lastX = 0;
+  resizeEarth();
+  window.addEventListener("resize", resizeEarth);
 
-  function resize() {
-    const rect = container.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
+  // Automatic realistic rotation
+  earth.pointOfView({
+    lat: 20,
+    lng: 0,
+    altitude: 2.2
+  }, 0);
 
-    canvas.width = rect.width * dpr;
-    canvas.height = 400 * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
+  const controls = earth.controls();
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.45;
+  controls.enableZoom = true;
+  controls.enablePan = false;
 
-  function draw() {
-    const w = canvas.clientWidth;
-    const h = 400;
+  earth.renderer().setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, 2)
+  );
 
-    ctx.clearRect(0, 0, w, h);
+} else if (container) {
+  container.textContent = "3D Globe library could not be loaded.";
+}
 
-    const radius = Math.min(w * 0.35, 170) * zoom;
-    const cx = w / 2;
-    const cy = h / 2;
-
-    ctx.strokeStyle = "rgba(40,160,255,0.35)";
-    ctx.lineWidth = 1;
-
-    for (let lat = -60; lat <= 60; lat += 30) {
-      const y = Math.sin(lat * Math.PI / 180) * radius;
-      const rx = Math.cos(lat * Math.PI / 180) * radius;
-
-      ctx.beginPath();
-      ctx.ellipse(cx, cy - y, rx, radius * 0.18, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    for (let lon = 0; lon < 180; lon += 30) {
-      ctx.beginPath();
-      ctx.ellipse(
-        cx, cy, radius * Math.abs(Math.cos(lon * Math.PI / 180)),
-        radius, 0, 0, Math.PI * 2
-      );
-      ctx.stroke();
-    }
-
-    for (let i = 0; i < 180; i++) {
-      const lat = Math.acos(2 * Math.random() - 1);
-      const lon = Math.random() * Math.PI * 2 + angle;
-
-      const x = cx + radius * Math.sin(lat) * Math.cos(lon);
-      const y = cy + radius * Math.cos(lat);
-
-      if (Math.cos(lon - angle) < -0.15) continue;
-
-      ctx.beginPath();
-      ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-      ctx.fillStyle = "#39aaff";
-      ctx.fill();
-    }
-
-    angle += dragging ? 0 : 0.004;
-    requestAnimationFrame(draw);
-  }
-
-  canvas.addEventListener("pointerdown", e => {
-    dragging = true;
-    lastX = e.clientX;
-    canvas.setPointerCapture(e.pointerId);
-  });
-
-  canvas.addEventListener("pointermove", e => {
-    if (!dragging) return;
-    angle += (e.clientX - lastX) * 0.01;
-    lastX = e.clientX;
-  });
-
-  canvas.addEventListener("pointerup", () => dragging = false);
-  canvas.addEventListener("pointercancel", () => dragging = false);
-
-  canvas.addEventListener("wheel", e => {
-    e.preventDefault();
-    zoom = Math.max(0.7, Math.min(1.5, zoom - e.deltaY * 0.001));
-  }, { passive: false });
-
-  resize();
-  window.addEventListener("resize", resize);
-  draw();
 })(); // Globe বন্ধ
 
 })(); // Main script বন্ধ
