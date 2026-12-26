@@ -9,7 +9,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="./style.css?v=10">
+<link rel="stylesheet" href="./style.css?v=11">
+
+<style>
+/* Technology without borders - self-contained section styles */
+.tech-intro{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;margin-bottom:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,rgba(112,240,220,.09),rgba(141,124,255,.08))}
+.tech-status{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:2px}
+.tech-status i{font-size:8px;margin-right:7px}
+.tech-intro h3{margin-top:12px;font:700 clamp(23px,4vw,36px) "Space Grotesk",sans-serif}
+.tech-intro h3 span{color:var(--accent)}
+.tech-intro p{max-width:650px;margin-top:10px;color:var(--muted);font-size:13px;line-height:1.8}
+.tech-intro-icon{font-size:65px;color:var(--accent);filter:drop-shadow(0 0 20px rgba(112,240,220,.4));animation:techFloat 4s ease-in-out infinite}
+@keyframes techFloat{50%{transform:translateY(-12px) rotate(8deg)}}
+.tech-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tech-card{padding:25px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.tech-card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 15px 35px rgba(0,0,0,.18)}
+.tech-card-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(112,240,220,.1);color:var(--accent);font-size:21px;margin-bottom:20px}
+.tech-card>span{color:var(--accent);font-size:9px;letter-spacing:1.5px;font-weight:700}
+.tech-card h3{margin-top:9px;font:600 19px "Space Grotesk",sans-serif}
+.tech-card p{min-height:78px;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.8}
+.tech-card a{display:inline-flex;align-items:center;gap:9px;margin-top:17px;color:var(--accent);font-size:11px;font-weight:700;text-decoration:none;transition:gap .2s}
+.tech-card a:hover{gap:14px}
+.tech-fact{display:flex;align-items:center;gap:20px;padding:25px;margin-top:20px}
+.fact-icon{width:53px;height:53px;flex:0 0 auto;display:grid;place-items:center;border-radius:15px;background:rgba(141,124,255,.12);color:var(--accent2);font-size:22px}
+.fact-content{flex:1;min-width:0}
+.fact-content>span{color:var(--accent);font-size:9px;font-weight:700;letter-spacing:1.5px}
+.fact-content h3{margin-top:4px;font:600 19px "Space Grotesk",sans-serif}
+.fact-content p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.7;transition:opacity .18s}
+.fact-button{flex:0 0 auto;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:rgba(112,240,220,.08);color:var(--accent);font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.fact-button:hover{background:var(--accent);color:#061311}
+@media(max-width:760px){.tech-cards{grid-template-columns:1fr}.tech-intro{padding:23px}.tech-intro-icon{font-size:42px}.tech-fact{flex-wrap:wrap}.fact-button{width:100%}.globe-caption{flex-direction:column;gap:8px}}
+</style>
+
 </head>
 <body>
 <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grid-bg"></div>
@@ -143,10 +174,64 @@
   </div>
 </section>
 
-<!-- NEW: INTERACTIVE 3D TECHNOLOGY GLOBE -->
+<!-- 08 / CONNECTED WORLD - EXPANDED TECHNOLOGY ZONE -->
 <section class="section container" id="globe-section">
-  <div class="section-head reveal"><span class="kicker">08 / CONNECTED WORLD</span><h2>Technology <em>without borders.</em></h2><p>Explore a lightweight interactive 3D globe. Drag to rotate and scroll to zoom.</p></div>
-  <div class="panel globe-panel reveal"><div id="techGlobe" role="img" aria-label="Interactive 3D globe showing global technology connections"></div><div class="globe-caption"><span><i class="fa-solid fa-circle-nodes"></i> GLOBAL CONNECTIONS</span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div></div>
+  <div class="section-head reveal">
+    <span class="kicker">08 / CONNECTED WORLD</span>
+    <h2>Technology <em>without borders.</em></h2>
+    <p>Explore the ideas, discoveries and innovations shaping our connected future.</p>
+  </div>
+
+  <div class="tech-intro panel reveal">
+    <div class="tech-intro-copy">
+      <span class="tech-status"><i class="fa-solid fa-circle"></i> EXPLORE THE FUTURE</span>
+      <h3>A world powered by <span>innovation.</span></h3>
+      <p>From Artificial Intelligence to Robotics, technology is transforming how we live, learn and connect. Explore some of the fields shaping tomorrow.</p>
+    </div>
+    <div class="tech-intro-icon" aria-hidden="true"><i class="fa-solid fa-earth-asia"></i></div>
+  </div>
+
+  <div class="panel globe-panel reveal">
+    <div id="techGlobe" role="img" aria-label="Interactive 3D globe showing global technology connections"></div>
+    <div class="globe-caption">
+      <span><i class="fa-solid fa-circle-nodes"></i> GLOBAL CONNECTIONS</span>
+      <span>DRAG TO ROTATE · SCROLL TO ZOOM</span>
+    </div>
+  </div>
+
+  <div class="tech-cards">
+    <article class="panel tech-card reveal">
+      <div class="tech-card-icon"><i class="fa-solid fa-brain"></i></div>
+      <span>01 / INTELLIGENCE</span>
+      <h3>Artificial Intelligence</h3>
+      <p>Explore how intelligent systems learn from data, recognize patterns and support problem-solving.</p>
+      <a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener noreferrer">Explore AI <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </article>
+    <article class="panel tech-card reveal">
+      <div class="tech-card-icon"><i class="fa-solid fa-robot"></i></div>
+      <span>02 / AUTOMATION</span>
+      <h3>Robotics</h3>
+      <p>Discover how machines, sensors and control systems work together to perform useful tasks.</p>
+      <a href="https://www.ibm.com/think/topics/robotics" target="_blank" rel="noopener noreferrer">Explore Robotics <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </article>
+    <article class="panel tech-card reveal">
+      <div class="tech-card-icon"><i class="fa-solid fa-microchip"></i></div>
+      <span>03 / COMPUTING</span>
+      <h3>Future Computing</h3>
+      <p>Learn about advanced computing ideas and the technologies influencing tomorrow's digital world.</p>
+      <a href="https://www.ibm.com/think/topics/quantum-computing" target="_blank" rel="noopener noreferrer">Explore Computing <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </article>
+  </div>
+
+  <div class="panel tech-fact reveal">
+    <div class="fact-icon"><i class="fa-solid fa-lightbulb"></i></div>
+    <div class="fact-content">
+      <span>TECHNOLOGY DISCOVERY</span>
+      <h3>Did you know?</h3>
+      <p id="techFact" aria-live="polite">Artificial Intelligence can help computers recognize patterns in data.</p>
+    </div>
+    <button type="button" id="newTechFact" class="fact-button">New fact <i class="fa-solid fa-rotate"></i></button>
+  </div>
 </section>
 
 <!-- NEW: INTERACTIVE TERMINAL -->
@@ -306,6 +391,40 @@
     $('#formNote').textContent = 'Your email app should open with the message ready. Please review and press Send there.';
     location.href = 'mailto:sawonbaidya87@gmail.com?subject='+subject+'&body='+body;
   });
+
+  // Technology Zone: random fact button
+  const techFacts = [
+    "AI systems can recognize patterns in large amounts of data.",
+    "Robots can use sensors to understand their surroundings.",
+    "The internet connects billions of devices around the world.",
+    "Machine Learning is an important branch of Artificial Intelligence.",
+    "Quantum computing uses principles of quantum mechanics.",
+    "Computer vision helps machines interpret images and videos.",
+    "Cloud computing provides access to computing resources over the internet.",
+    "Modern microprocessors contain billions of transistors.",
+    "Cybersecurity helps protect digital information and systems.",
+    "Some robots can learn to perform tasks using data and feedback."
+  ];
+  const factElement = document.getElementById("techFact");
+  const factButton = document.getElementById("newTechFact");
+  if (factElement && factButton) {
+    let previousFact = 0;
+    factButton.addEventListener("click", () => {
+      let nextFact = Math.floor(Math.random() * techFacts.length);
+      if (techFacts.length > 1) {
+        while (nextFact === previousFact) {
+          nextFact = Math.floor(Math.random() * techFacts.length);
+        }
+      }
+      previousFact = nextFact;
+      factElement.style.opacity = "0";
+      setTimeout(() => {
+        factElement.textContent = techFacts[nextFact];
+        factElement.style.opacity = "1";
+      }, 180);
+    });
+  }
+
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
