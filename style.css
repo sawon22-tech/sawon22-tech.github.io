@@ -244,3 +244,18 @@ html[data-theme=light]{color-scheme:light;--bg:#f2f5fb;--bg2:#e8eef8;--panel:rgb
     display: block;
     position: relative;
 }
+#techGlobe {
+  width: 100%;
+  height: 400px;
+  min-height: 400px;
+  overflow: hidden;
+  cursor: grab;
+}
+
+#techGlobe:active {
+  cursor: grabbing;
+}
+
+#techGlobe canvas {
+  display: block;
+}
