@@ -543,3 +543,187 @@
   }
 
 })();
+
+/* =====================================
+   SAWON PORTFOLIO - TECHNOLOGY GLOBE
+===================================== */
+
+(() => {
+  const container = document.getElementById("techGlobe");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const canvas = document.createElement("canvas");
+  canvas.style.width = "100%";
+  canvas.style.height = "100%";
+  canvas.style.display = "block";
+  canvas.style.cursor = "grab";
+  container.appendChild(canvas);
+
+  const ctx = canvas.getContext("2d");
+
+  let width, height, radius;
+  let rotation = 0;
+  let dragging = false;
+  let lastX = 0;
+  let velocity = 0;
+
+  const points = [];
+
+  // Generate globe points
+  for (let lat = -80; lat <= 80; lat += 12) {
+    for (let lon = -180; lon < 180; lon += 12) {
+      const a = lat * Math.PI / 180;
+      const b = lon * Math.PI / 180;
+
+      points.push({
+        x: Math.cos(a) * Math.cos(b),
+        y: Math.sin(a),
+        z: Math.cos(a) * Math.sin(b)
+      });
+    }
+  }
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    width = rect.width;
+    height = Math.max(rect.height, 320);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    radius = Math.min(width, height) * 0.34;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    const cx = width / 2;
+    const cy = height / 2;
+
+    // Globe glow
+    const glow = ctx.createRadialGradient(
+      cx, cy, radius * 0.2,
+      cx, cy, radius * 1.5
+    );
+
+    glow.addColorStop(0, "rgba(0,180,255,0.12)");
+    glow.addColorStop(1, "rgba(0,180,255,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, height);
+
+    // Globe outline
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(0,190,255,0.65)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Draw latitude and longitude
+    ctx.strokeStyle = "rgba(0,190,255,0.18)";
+    ctx.lineWidth = 0.7;
+
+    for (let i = 1; i < 6; i++) {
+      const r = radius * i / 6;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, r, radius, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // Draw rotating points
+    points.forEach(point => {
+      const x = point.x * Math.cos(rotation) -
+                point.z * Math.sin(rotation);
+
+      const z = point.x * Math.sin(rotation) +
+                point.z * Math.cos(rotation);
+
+      const y = point.y;
+
+      if (z < -0.05) return;
+
+      const px = cx + x * radius;
+      const py = cy - y * radius;
+
+      const alpha = Math.max(0.2, (z + 1) / 2);
+
+      ctx.beginPath();
+      ctx.arc(px, py, 1.5 + z, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,210,255,${alpha})`;
+      ctx.fill();
+    });
+
+    // Connection nodes
+    const locations = [
+      [0.15, 0.35],
+      [-0.35, 0.1],
+      [0.45, -0.25],
+      [-0.1, -0.45]
+    ];
+
+    locations.forEach(([x, y]) => {
+      ctx.beginPath();
+      ctx.arc(
+        cx + x * radius * 1.5,
+        cy + y * radius * 1.5,
+        3,
+        0,
+        Math.PI * 2
+      );
+      ctx.fillStyle = "#00d9ff";
+      ctx.fill();
+    });
+
+    if (!dragging) {
+      rotation += 0.002 + velocity;
+      velocity *= 0.98;
+    }
+  }
+
+  function animate() {
+    draw();
+    requestAnimationFrame(animate);
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    dragging = true;
+    lastX = event.clientX;
+    canvas.style.cursor = "grabbing";
+    canvas.setPointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", event => {
+    if (!dragging) return;
+
+    const delta = event.clientX - lastX;
+    rotation += delta * 0.008;
+    velocity = delta * 0.0005;
+    lastX = event.clientX;
+  });
+
+  function stopDragging() {
+    dragging = false;
+    canvas.style.cursor = "grab";
+  }
+
+  canvas.addEventListener("pointerup", stopDragging);
+  canvas.addEventListener("pointercancel", stopDragging);
+
+  canvas.addEventListener("wheel", event => {
+    event.preventDefault();
+    radius = Math.max(
+      70,
+      Math.min(250, radius - event.deltaY * 0.1)
+    );
+  }, { passive: false });
+
+  window.addEventListener("resize", resize);
+
+  resize();
+  animate();
+
+})();
