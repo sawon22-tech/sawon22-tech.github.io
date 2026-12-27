@@ -295,3 +295,28 @@ html[data-theme=light]{color-scheme:light;--bg:#f2f5fb;--bg2:#e8eef8;--panel:rgb
     height: 350px;
   }
 }
+.live-clock {
+    text-align: center;
+    padding: 25px;
+}
+
+#liveTime {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 800;
+    color: #69f0d0;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+#liveDate {
+    margin-top: 12px;
+    font-size: 17px;
+    color: #eaf2ff;
+}
+
+#liveZone {
+    margin-top: 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8294a9;
+}
