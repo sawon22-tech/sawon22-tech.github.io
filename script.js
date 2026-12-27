@@ -168,38 +168,56 @@ if (container && typeof Globe !== "undefined") {
   container.textContent = "3D Globe library could not be loaded.";
 }
 // =====================================
-// BANGLADESH LIVE TIME & DATE
+
+// =====================================
+// BANGLADESH LIVE CLOCK - FIXED
 // =====================================
 
-(function () {
+function startBangladeshClock() {
     const timeElement = document.getElementById("liveTime");
     const dateElement = document.getElementById("liveDate");
 
-    if (!timeElement || !dateElement) return;
-
-    function updateBangladeshClock() {
-        const now = new Date();
-
-        timeElement.textContent = new Intl.DateTimeFormat("en-US", {
-            timeZone: "Asia/Dhaka",
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-            hour12: true
-        }).format(now);
-
-        dateElement.textContent = new Intl.DateTimeFormat("en-US", {
-            timeZone: "Asia/Dhaka",
-            weekday: "long",
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        }).format(now);
+    if (!timeElement || !dateElement) {
+        console.error("Clock elements not found! Check HTML IDs.");
+        return;
     }
 
-    updateBangladeshClock();
-    setInterval(updateBangladeshClock, 1000);
-})();
+    function updateClock() {
+        const now = new Date();
 
+        try {
+            timeElement.innerText = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Dhaka",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: true
+            }).format(now);
 
-})(); // Main script বন্ধ
+            dateElement.innerText = new Intl.DateTimeFormat("en-GB", {
+                timeZone: "Asia/Dhaka",
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }).format(now);
+
+        } catch (error) {
+            console.error("Clock error:", error);
+        }
+    }
+
+    updateClock();
+
+    if (window.bdClockInterval) {
+        clearInterval(window.bdClockInterval);
+    }
+
+    window.bdClockInterval = setInterval(updateClock, 1000);
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startBangladeshClock);
+} else {
+    startBangladeshClock();
+}
