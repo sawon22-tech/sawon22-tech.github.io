@@ -167,7 +167,39 @@ if (container && typeof Globe !== "undefined") {
 } else if (container) {
   container.textContent = "3D Globe library could not be loaded.";
 }
+// =====================================
+// BANGLADESH LIVE TIME & DATE
+// =====================================
 
+(function () {
+    const timeElement = document.getElementById("liveTime");
+    const dateElement = document.getElementById("liveDate");
+
+    if (!timeElement || !dateElement) return;
+
+    function updateBangladeshClock() {
+        const now = new Date();
+
+        timeElement.textContent = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Dhaka",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        }).format(now);
+
+        dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Dhaka",
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric"
+        }).format(now);
+    }
+
+    updateBangladeshClock();
+    setInterval(updateBangladeshClock, 1000);
+})();
 
 
 })(); // Main script বন্ধ
