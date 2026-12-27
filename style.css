@@ -259,3 +259,39 @@ html[data-theme=light]{color-scheme:light;--bg:#f2f5fb;--bg2:#e8eef8;--panel:rgb
 #techGlobe canvas {
   display: block;
 }
+
+/* 3D EARTH GLOBE */
+#techGlobe {
+  width: 100%;
+  height: 520px;
+  min-height: 350px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+#techGlobe canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.globe-panel {
+  overflow: hidden;
+  position: relative;
+}
+
+.globe-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+@media(max-width: 600px) {
+  #techGlobe {
+    height: 350px;
+  }
+}
