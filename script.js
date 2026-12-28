@@ -1,223 +1,635 @@
 
+/* ==========================================
+   SAWON BAIDYA — PREMIUM PORTFOLIO JS
+   ========================================== */
+
 (() => {
   "use strict";
 
-  const $ = (selector) => document.querySelector(selector);
+  const $ = (selector, root = document) =>
+    root.querySelector(selector);
 
-  // =====================================
-  // 1. TOAST NOTIFICATION
-  // =====================================
-  function showToast(message) {
-    const toast = $("#siteToast");
-    if (!toast) return;
+  const $$ = (selector, root = document) =>
+    [...root.querySelectorAll(selector)];
 
-    toast.textContent = message;
-    toast.classList.add("show");
+  // ==========================================
+  // 1. THEME SWITCHER
+  // ==========================================
 
-    clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => {
-      toast.classList.remove("show");
-    }, 3000);
+  const themeToggle = $("#themeToggle");
+
+  const savedTheme = localStorage.getItem("sawon-theme");
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    document.documentElement.dataset.theme = savedTheme;
   }
 
-  // =====================================
-  // 2. GITHUB LIVE STATISTICS
-  // =====================================
+  function updateThemeIcon() {
+    const light =
+      document.documentElement.dataset.theme === "light";
+
+    const icon = $(".theme-icon");
+
+    if (icon) icon.textContent = light ? "☾" : "☼";
+
+    themeToggle?.setAttribute(
+      "aria-label",
+      light ? "Switch to dark theme" : "Switch to light theme"
+    );
+  }
+
+  updateThemeIcon();
+
+  themeToggle?.addEventListener("click", () => {
+    const next =
+      document.documentElement.dataset.theme === "light"
+        ? "dark"
+        : "light";
+
+    document.documentElement.dataset.theme = next;
+
+    localStorage.setItem("sawon-theme", next);
+
+    updateThemeIcon();
+  });
+
+
+  // ==========================================
+  // 2. MOBILE NAVIGATION
+  // ==========================================
+
+  const menuToggle = $("#menuToggle");
+  const mainNav = $("#mainNav");
+
+  menuToggle?.addEventListener("click", () => {
+    const open = mainNav.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(open));
+
+    menuToggle.setAttribute(
+      "aria-label",
+      open ? "Close navigation" : "Open navigation"
+    );
+  });
+
+  $$("#mainNav a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+
+      menuToggle?.setAttribute("aria-expanded", "false");
+    });
+  });
+
+
+  // ==========================================
+  // 3. HERO TYPING ANIMATION
+  // ==========================================
+
+  const roles = [
+    "Artificial Intelligence",
+    "Modern Technology",
+    "Digital Innovation",
+    "Computer Systems"
+  ];
+
+  const roleElement = $("#roleText");
+
+  let roleIndex = 0;
+  let charIndex = roles[0].length;
+  let deleting = true;
+
+  function typeRole() {
+    if (!roleElement) return;
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) return;
+
+    const word = roles[roleIndex];
+
+    charIndex += deleting ? -1 : 1;
+
+    roleElement.textContent = word.slice(0, charIndex);
+
+    let delay = deleting ? 45 : 85;
+
+    if (charIndex <= 0) {
+      deleting = false;
+
+      roleIndex = (roleIndex + 1) % roles.length;
+
+      delay = 350;
+    }
+
+    else if (charIndex >= roles[roleIndex].length) {
+      deleting = true;
+
+      delay = 1500;
+    }
+
+    setTimeout(typeRole, delay);
+  }
+
+  if (roleElement) {
+    setTimeout(typeRole, 1800);
+  }
+
+
+  // ==========================================
+  // 4. LIVE BANGLADESH CLOCK
+  // ==========================================
+
+  const timeNode = $("#clockTime");
+  const dateNode = $("#clockDate");
+
+  function updateClock() {
+
+    const now = new Date();
+
+    const timeParts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Dhaka",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).formatToParts(now);
+
+    const get = type =>
+      timeParts.find(part => part.type === type)?.value || "00";
+
+    if (timeNode) {
+      timeNode.innerHTML =
+        `${get("hour")}:${get("minute")}<span>:${get("second")}</span>`;
+    }
+
+    if (dateNode) {
+      dateNode.textContent = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Dhaka",
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+    }
+  }
+
+  updateClock();
+
+  setInterval(updateClock, 1000);
+
+
+  // ==========================================
+  // 5. LIVE CALENDAR
+  // ==========================================
+
+  const calendarDays = $("#calendarDays");
+  const calendarTitle = $("#calendarTitle");
+
+  const todayParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Dhaka",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }).formatToParts(new Date());
+
+  const getDatePart = type =>
+    Number(todayParts.find(item => item.type === type)?.value);
+
+  const today = {
+    year: getDatePart("year"),
+    month: getDatePart("month") - 1,
+    day: getDatePart("day")
+  };
+
+  let viewYear = today.year;
+  let viewMonth = today.month;
+
+  let selectedDate = { ...today };
+
+  function renderCalendar() {
+
+    if (!calendarDays || !calendarTitle) return;
+
+    const firstDay =
+      new Date(viewYear, viewMonth, 1).getDay();
+
+    const daysInMonth =
+      new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    const previousMonthDays =
+      new Date(viewYear, viewMonth, 0).getDate();
+
+    calendarTitle.textContent =
+      new Intl.DateTimeFormat("en-US", {
+        month: "long",
+        year: "numeric"
+      }).format(new Date(viewYear, viewMonth, 1));
+
+    const cells = [];
+
+    for (let i = 0; i < 42; i++) {
+
+      let day;
+      let month = viewMonth;
+      let year = viewYear;
+
+      let other = false;
+
+      if (i < firstDay) {
+
+        day = previousMonthDays - firstDay + i + 1;
+
+        month--;
+
+        other = true;
+
+      } else if (i >= firstDay + daysInMonth) {
+
+        day = i - firstDay - daysInMonth + 1;
+
+        month++;
+
+        other = true;
+
+      } else {
+
+        day = i - firstDay + 1;
+
+      }
+
+      if (month < 0) {
+        month = 11;
+        year--;
+      }
+
+      if (month > 11) {
+        month = 0;
+        year++;
+      }
+
+      const isToday =
+        year === today.year &&
+        month === today.month &&
+        day === today.day;
+
+      const isSelected =
+        year === selectedDate.year &&
+        month === selectedDate.month &&
+        day === selectedDate.day;
+
+      cells.push(`
+        <button
+          class="calendar-day
+          ${other ? "other-month" : ""}
+          ${isToday ? "today" : ""}
+          ${isSelected ? "selected" : ""}"
+          data-year="${year}"
+          data-month="${month}"
+          data-day="${day}"
+          ${other ? 'data-other="true"' : ""}
+        >
+          ${day}
+        </button>
+      `);
+    }
+
+    calendarDays.innerHTML = cells.join("");
+  }
+
+  $("#prevMonth")?.addEventListener("click", () => {
+
+    viewMonth--;
+
+    if (viewMonth < 0) {
+      viewMonth = 11;
+      viewYear--;
+    }
+
+    renderCalendar();
+  });
+
+  $("#nextMonth")?.addEventListener("click", () => {
+
+    viewMonth++;
+
+    if (viewMonth > 11) {
+      viewMonth = 0;
+      viewYear++;
+    }
+
+    renderCalendar();
+  });
+
+  $("#todayButton")?.addEventListener("click", () => {
+
+    viewYear = today.year;
+    viewMonth = today.month;
+
+    selectedDate = { ...today };
+
+    renderCalendar();
+  });
+
+  calendarDays?.addEventListener("click", event => {
+
+    const button = event.target.closest(".calendar-day");
+
+    if (!button) return;
+
+    selectedDate = {
+      year: Number(button.dataset.year),
+      month: Number(button.dataset.month),
+      day: Number(button.dataset.day)
+    };
+
+    if (button.dataset.other) {
+
+      viewYear = selectedDate.year;
+      viewMonth = selectedDate.month;
+
+    }
+
+    renderCalendar();
+  });
+
+  renderCalendar();
+
+
+  // ==========================================
+  // 6. GITHUB LIVE PROFILE
+  // ==========================================
+
   async function loadGitHub() {
-    const username = "sawon22-tech";
+
     const status = $("#githubStatus");
 
     try {
+
       const response = await fetch(
-        `https://api.github.com/users/${username}`
+        "https://api.github.com/users/sawon22-tech",
+        {
+          headers: {
+            Accept: "application/vnd.github+json"
+          }
+        }
       );
 
-      if (!response.ok) throw new Error("GitHub API unavailable");
+      if (!response.ok) {
+        throw new Error("GitHub API unavailable");
+      }
 
       const user = await response.json();
 
-      $("#githubName").textContent = user.name || username;
-      $("#githubBio").textContent =
-        user.bio || "Technology enthusiast and developer.";
+      $("#repoCount").textContent =
+        user.public_repos ?? "—";
 
-      $("#githubAvatar").src = user.avatar_url;
-      $("#repoCount").textContent = user.public_repos;
-      $("#followerCount").textContent = user.followers;
-      $("#followingCount").textContent = user.following;
+      $("#followerCount").textContent =
+        user.followers ?? "—";
 
-      const repoResponse = await fetch(
-        `https://api.github.com/users/${username}/repos?per_page=100`
+      $("#followingCount").textContent =
+        user.following ?? "—";
+
+      const reposResponse = await fetch(
+        "https://api.github.com/users/sawon22-tech/repos?per_page=100&sort=updated",
+        {
+          headers: {
+            Accept: "application/vnd.github+json"
+          }
+        }
       );
 
-      if (!repoResponse.ok) throw new Error("Repository data unavailable");
+      if (reposResponse.ok) {
 
-      const repos = await repoResponse.json();
+        const repos = await reposResponse.json();
 
-      const stars = repos.reduce(
-        (total, repo) => total + repo.stargazers_count,
-        0
-      );
+        const totalStars = repos.reduce(
+          (total, repo) =>
+            total + (repo.stargazers_count || 0),
+          0
+        );
 
-      $("#starCount").textContent = stars;
+        $("#starCount").textContent = totalStars;
 
-      if (status) {
-        status.textContent = "GitHub profile successfully connected.";
+      } else {
+
+        $("#starCount").textContent = "—";
+
       }
-
-    } catch (error) {
-      console.error("GitHub error:", error);
 
       if (status) {
         status.textContent =
-          "Unable to load GitHub statistics. Please try again later.";
+          "Live public data · github.com/sawon22-tech";
       }
+
+    } catch (error) {
+
+      if (status) {
+        status.textContent =
+          "GitHub stats temporarily unavailable. Visit the profile directly.";
+      }
+
     }
   }
 
   loadGitHub();
 
-  // =====================================
-  
- 
-// =====================================
 
-// =====================================
-// 3. REALISTIC 3D TECHNOLOGY GLOBE
-// =====================================
+  // ==========================================
+  // 7. PROJECT FILTER
+  // ==========================================
 
-const container = document.getElementById("techGlobe");
+  $$(".filter-btn").forEach(button => {
 
-if (container && typeof Globe !== "undefined") {
+    button.addEventListener("click", () => {
 
-  container.innerHTML = "";
+      $$(".filter-btn").forEach(item => {
+        item.classList.toggle("active", item === button);
+      });
 
-  const earth = Globe()(container)
-    .globeImageUrl(
-      "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
-    )
-    .bumpImageUrl(
-      "https://unpkg.com/three-globe/example/img/earth-topology.png"
-    )
-    .backgroundColor("rgba(0,0,0,0)")
-    .showAtmosphere(true)
-    .atmosphereColor("#36aaff")
-    .atmosphereAltitude(0.18)
+      const filter = button.dataset.filter;
 
-    // Glowing connection points
-    .pointsData([
-      { lat: 23.81, lng: 90.41, name: "Dhaka" },
-      { lat: 40.71, lng: -74.00, name: "New York" },
-      { lat: 51.50, lng: -0.12, name: "London" },
-      { lat: 35.67, lng: 139.65, name: "Tokyo" },
-      { lat: 1.35, lng: 103.81, name: "Singapore" },
-      { lat: 28.61, lng: 77.20, name: "Delhi" },
-      { lat: -33.86, lng: 151.20, name: "Sydney" },
-      { lat: 37.77, lng: -122.41, name: "San Francisco" }
-    ])
-    .pointLat("lat")
-    .pointLng("lng")
-    .pointColor(() => "#42c8ff")
-    .pointAltitude(0.02)
-    .pointRadius(0.45)
-    .pointsMerge(true)
+      $$(".project-card").forEach(card => {
 
-    // Global network connections
-    .arcsData([
-      { startLat: 23.81, startLng: 90.41, endLat: 51.50, endLng: -0.12 },
-      { startLat: 23.81, startLng: 90.41, endLat: 35.67, endLng: 139.65 },
-      { startLat: 23.81, startLng: 90.41, endLat: 40.71, endLng: -74.00 },
-      { startLat: 51.50, startLng: -0.12, endLat: 37.77, endLng: -122.41 },
-      { startLat: 1.35, startLng: 103.81, endLat: -33.86, endLng: 151.20 },
-      { startLat: 28.61, startLng: 77.20, endLat: 1.35, endLng: 103.81 }
-    ])
-    .arcColor(() => ["#35cfff", "#8a65ff"])
-    .arcAltitude(0.25)
-    .arcStroke(0.7)
-    .arcDashLength(0.45)
-    .arcDashGap(0.25)
-    .arcDashAnimateTime(1800);
+        card.hidden =
+          filter !== "all" &&
+          card.dataset.category !== filter;
 
-  // Globe size
-  function resizeEarth() {
-    const width = container.clientWidth;
-    earth.width(width);
-    earth.height(400);
+      });
+
+    });
+
+  });
+
+
+  // ==========================================
+  // 8. CONTACT FORM
+  // ==========================================
+
+  $("#contactForm")?.addEventListener("submit", event => {
+
+    event.preventDefault();
+
+    const form = event.currentTarget;
+
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+
+    const name = String(data.get("name")).trim();
+
+    const email = String(data.get("email")).trim();
+
+    const subject = String(data.get("subject")).trim();
+
+    const message = String(data.get("message")).trim();
+
+    const body =
+      `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+    const mailto =
+      `mailto:sawonbaidya87@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    $("#formFeedback").textContent =
+      "Opening your email application…";
+
+    window.location.href = mailto;
+
+  });
+
+
+  // ==========================================
+  // 9. SCROLL PROGRESS
+  // ==========================================
+
+  const progress = $("#scrollProgress");
+
+  const backTop = $("#backTop");
+
+  const navLinks = $$("#mainNav a");
+
+  const sections = navLinks
+    .map(link => $(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function onScroll() {
+
+    const max =
+      document.documentElement.scrollHeight -
+      window.innerHeight;
+
+    const amount =
+      max > 0
+        ? (window.scrollY / max) * 100
+        : 0;
+
+    if (progress) {
+      progress.style.width = `${amount}%`;
+    }
+
+    backTop?.classList.toggle(
+      "visible",
+      window.scrollY > 500
+    );
+
+    let current = "";
+
+    sections.forEach(section => {
+
+      if (window.scrollY >= section.offsetTop - 160) {
+        current = section.id;
+      }
+
+    });
+
+    navLinks.forEach(link => {
+
+      link.classList.toggle(
+        "active",
+        link.getAttribute("href") === `#${current}`
+      );
+
+    });
+
   }
 
-  resizeEarth();
-  window.addEventListener("resize", resizeEarth);
-
-  // Automatic realistic rotation
-  earth.pointOfView({
-    lat: 20,
-    lng: 0,
-    altitude: 2.2
-  }, 0);
-
-  const controls = earth.controls();
-  controls.autoRotate = true;
-  controls.autoRotateSpeed = 0.45;
-  controls.enableZoom = true;
-  controls.enablePan = false;
-
-  earth.renderer().setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, 2)
+  window.addEventListener(
+    "scroll",
+    onScroll,
+    { passive: true }
   );
 
-} else if (container) {
-  container.textContent = "3D Globe library could not be loaded.";
-}
-// =====================================
+  onScroll();
 
-// =====================================
-// BANGLADESH LIVE CLOCK - FIXED
-// =====================================
 
-function startBangladeshClock() {
-    const timeElement = document.getElementById("liveTime");
-    const dateElement = document.getElementById("liveDate");
+  // ==========================================
+  // 10. BACK TO TOP
+  // ==========================================
 
-    if (!timeElement || !dateElement) {
-        console.error("Clock elements not found! Check HTML IDs.");
-        return;
-    }
+  backTop?.addEventListener("click", () => {
 
-    function updateClock() {
-        const now = new Date();
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
 
-        try {
-            timeElement.innerText = new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Asia/Dhaka",
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hour12: true
-            }).format(now);
+  });
 
-            dateElement.innerText = new Intl.DateTimeFormat("en-GB", {
-                timeZone: "Asia/Dhaka",
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            }).format(now);
 
-        } catch (error) {
-            console.error("Clock error:", error);
+  // ==========================================
+  // 11. SCROLL REVEAL ANIMATIONS
+  // ==========================================
+
+  const revealItems = $$(".reveal");
+
+  if (
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("is-visible");
+
+          observer.unobserve(entry.target);
+
         }
-    }
 
-    updateClock();
+      });
 
-    if (window.bdClockInterval) {
-        clearInterval(window.bdClockInterval);
-    }
+    }, {
+      threshold: 0.12
+    });
 
-    window.bdClockInterval = setInterval(updateClock, 1000);
-}
+    revealItems.forEach(item => {
+      observer.observe(item);
+    });
 
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startBangladeshClock);
-} else {
-    startBangladeshClock();
-}
+  } else {
+
+    revealItems.forEach(item => {
+      item.classList.add("is-visible");
+    });
+
+  }
+
+
+  // ==========================================
+  // 12. AUTOMATIC FOOTER YEAR
+  // ==========================================
+
+  const yearNode = $("#yearNow");
+
+  if (yearNode) {
+    yearNode.textContent = new Date().getFullYear();
+  }
+
+  console.log(
+    "%c SAWON BAIDYA | PORTFOLIO LOADED ",
+    "background:#101c32;color:#75e4ff;padding:10px;font-weight:bold;"
+  );
+
+})();
