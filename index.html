@@ -1,441 +1,198 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b16">
-<meta name="description" content="Sawon Baidya — Electrical and Electronic Engineering graduate exploring AI and modern technology.">
-<title>Sawon Baidya | Premium Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="./style.css?v=11">
-
-<style>
-/* Technology without borders - self-contained section styles */
-.tech-intro{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:30px;margin-bottom:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(115deg,rgba(112,240,220,.09),rgba(141,124,255,.08))}
-.tech-status{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:2px}
-.tech-status i{font-size:8px;margin-right:7px}
-.tech-intro h3{margin-top:12px;font:700 clamp(23px,4vw,36px) "Space Grotesk",sans-serif}
-.tech-intro h3 span{color:var(--accent)}
-.tech-intro p{max-width:650px;margin-top:10px;color:var(--muted);font-size:13px;line-height:1.8}
-.tech-intro-icon{font-size:65px;color:var(--accent);filter:drop-shadow(0 0 20px rgba(112,240,220,.4));animation:techFloat 4s ease-in-out infinite}
-@keyframes techFloat{50%{transform:translateY(-12px) rotate(8deg)}}
-.tech-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
-.tech-card{padding:25px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
-.tech-card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 15px 35px rgba(0,0,0,.18)}
-.tech-card-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:rgba(112,240,220,.1);color:var(--accent);font-size:21px;margin-bottom:20px}
-.tech-card>span{color:var(--accent);font-size:9px;letter-spacing:1.5px;font-weight:700}
-.tech-card h3{margin-top:9px;font:600 19px "Space Grotesk",sans-serif}
-.tech-card p{min-height:78px;margin-top:10px;color:var(--muted);font-size:12px;line-height:1.8}
-.tech-card a{display:inline-flex;align-items:center;gap:9px;margin-top:17px;color:var(--accent);font-size:11px;font-weight:700;text-decoration:none;transition:gap .2s}
-.tech-card a:hover{gap:14px}
-.tech-fact{display:flex;align-items:center;gap:20px;padding:25px;margin-top:20px}
-.fact-icon{width:53px;height:53px;flex:0 0 auto;display:grid;place-items:center;border-radius:15px;background:rgba(141,124,255,.12);color:var(--accent2);font-size:22px}
-.fact-content{flex:1;min-width:0}
-.fact-content>span{color:var(--accent);font-size:9px;font-weight:700;letter-spacing:1.5px}
-.fact-content h3{margin-top:4px;font:600 19px "Space Grotesk",sans-serif}
-.fact-content p{margin-top:5px;color:var(--muted);font-size:12px;line-height:1.7;transition:opacity .18s}
-.fact-button{flex:0 0 auto;padding:11px 15px;border:1px solid var(--line);border-radius:10px;background:rgba(112,240,220,.08);color:var(--accent);font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
-.fact-button:hover{background:var(--accent);color:#061311}
-@media(max-width:760px){.tech-cards{grid-template-columns:1fr}.tech-intro{padding:23px}.tech-intro-icon{font-size:42px}.tech-fact{flex-wrap:wrap}.fact-button{width:100%}.globe-caption{flex-direction:column;gap:8px}}
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="Sawon Baidya — Electrical and Electronic Engineering graduate exploring AI and modern technology.">
+  <title>Sawon Baidya | Digital Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grid-bg"></div>
-<div class="scroll-progress" id="scrollProgress"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="noise" aria-hidden="true"></div>
 
-<header class="header">
-  <nav class="nav container">
-    <a class="brand" href="#home"><span class="brand-icon">S<span>.</span></span> SAWON BAIDYA</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#certificates">Certificates</a><a href="#github">GitHub</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="Sawon Baidya home">
+      <span class="brand-mark">S<span>.</span></span>
+      <span class="brand-name">SAWON BAIDYA<small>ENGINEERING · TECHNOLOGY</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#projects">Projects</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Switch theme">
+        <span class="theme-icon">☼</span>
+      </button>
+      <a class="header-cta" href="#contact">Let's talk <span>↗</span></a>
     </div>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme"><i class="fa-solid fa-sun"></i></button>
-  </nav>
-</header>
+  </header>
 
-<main>
-<section class="hero container section" id="home">
-  <div class="hero-copy reveal">
-    <div class="eyebrow"><span class="pulse"></span> WELCOME TO MY DIGITAL SPACE</div>
-    <p class="hello">Hello, I'm</p>
-    <h1>SAWON <span>BAIDYA</span><b>.</b></h1>
-    <h2 class="role-line">Exploring <span id="typing">Artificial Intelligence</span><i class="cursor">|</i></h2>
-    <p class="hero-desc">An Electrical and Electronic Engineering graduate passionate about Artificial Intelligence, modern technology, computer systems and digital innovation. Always learning, exploring and building new ideas.</p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-      <a class="btn btn-outline" href="#contact">Let's connect <i class="fa-regular fa-paper-plane"></i></a>
-      <a class="btn btn-outline" href="cv.pdf" download>Download CV <i class="fa-solid fa-download"></i></a>
-    </div>
-    <div class="socials">
-      <a href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-      <a href="mailto:sawonbaidya87@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-      <span>Find me online</span>
-    </div>
-  </div>
-  <div class="hero-visual reveal">
-    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-    <div class="portrait"><img src="sawon.jpg" alt="Sawon Baidya" onerror="this.style.display='none';document.getElementById('portraitFallback').style.display='grid'"><span id="portraitFallback">SB</span></div>
-    <div class="float-chip chip-one"><i class="fa-solid fa-brain"></i> AI Explorer</div>
-    <div class="float-chip chip-two"><i class="fa-solid fa-microchip"></i> Technology</div>
-    <div class="visual-caption">CURIOUS MIND · CONTINUOUS GROWTH</div>
-  </div>
-  <a class="scroll-cue" href="#about"><span></span> SCROLL TO DISCOVER</a>
-</section>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR LEARNING & COLLABORATION</div>
+        <p class="hero-kicker">HELLO, I'M</p>
+        <h1>Sawon<br><span class="gradient-text">Baidya.</span></h1>
+        <div class="hero-role"><span class="role-prefix">I explore</span> <span id="roleText">Artificial Intelligence</span><span class="typing-cursor">|</span></div>
+        <p class="hero-description">An Electrical and Electronic Engineering graduate curious about Artificial Intelligence, modern technology, computer systems and digital innovation.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="button button-quiet" href="#about">Discover more <span>↓</span></a>
+        </div>
+        <div class="hero-social">
+          <a href="mailto:sawonbaidya87@gmail.com">sawonbaidya87@gmail.com</a>
+          <span class="social-divider"></span>
+          <a href="https://github.com/sawon22-tech" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook ↗</a>
+        </div>
+      </div>
 
-<section class="section container" id="about">
-  <div class="section-head reveal"><span class="kicker">01 / INTRODUCTION</span><h2>Curiosity drives <em>everything.</em></h2><p>A little about who I am, what I do and what inspires me.</p></div>
-  <div class="about-grid">
-    <article class="panel about-panel reveal"><div class="icon-box"><i class="fa-solid fa-user-astronaut"></i></div><h3>Hello, I'm Sawon Baidya!</h3>
-      <p>I am an Electrical and Electronic Engineering graduate from AKMU, Dhaka, Bangladesh. I have a strong interest in Artificial Intelligence, modern technology, computer systems and digital innovation.</p>
-      <p>I enjoy learning new technologies, exploring creative ideas and developing my technical knowledge. My goal is to continuously improve my skills and build a meaningful future in the technology field.</p>
-      <div class="quote"><i class="fa-solid fa-lightbulb"></i> Always learning. Always exploring.</div>
-    </article>
-    <div class="facts">
-      <article class="panel fact reveal"><i class="fa-solid fa-graduation-cap"></i><small>EDUCATION</small><strong>BSc in EEE</strong><span>AKMU, Dhaka</span></article>
-      <article class="panel fact reveal"><i class="fa-solid fa-brain"></i><small>INTEREST</small><strong>Artificial Intelligence</strong><span>Emerging technology</span></article>
-      <article class="panel fact reveal"><i class="fa-solid fa-location-dot"></i><small>BASED IN</small><strong>Bangladesh</strong><span>South Asia</span></article>
-      <article class="panel fact reveal"><i class="fa-solid fa-code"></i><small>BUILDING WITH</small><strong>Web Development</strong><span>HTML, CSS & JavaScript</span></article>
-    </div>
-  </div>
-</section>
+      <div class="hero-art" aria-label="Abstract 3D technology artwork">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-orbit orbit-three"></div>
+        <div class="art-core"><span>SB</span><i>✳</i></div>
+        <div class="art-chip chip-top"><span class="chip-dot"></span> AI / SYSTEMS</div>
+        <div class="art-chip chip-bottom">BUILDING THE NEXT <b>↗</b></div>
+        <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+        <div class="art-caption"><span>01 — DIGITAL IDENTITY</span><span>FIG. 001</span></div>
+      </div>
+      <div class="hero-bottomline"><span>BASED IN BANGLADESH</span><span>CURIOUS MIND · CONTINUOUS GROWTH</span><a href="#about">SCROLL TO EXPLORE ↓</a></div>
+    </section>
 
-<section class="section container" id="skills">
-  <div class="section-head reveal"><span class="kicker">02 / CAPABILITIES</span><h2>Skills & <em>interests.</em></h2><p>Areas I have studied, practiced or am actively exploring.</p></div>
-  <div class="skills-grid">
-    <article class="panel skill reveal"><i class="fa-solid fa-bolt"></i><h3>Electrical Engineering</h3><p>Electrical fundamentals, electrical machines and power systems.</p><div class="tags"><span>Electrical</span><span>Power Systems</span></div></article>
-    <article class="panel skill reveal"><i class="fa-solid fa-microchip"></i><h3>Electronics & Circuits</h3><p>Electronic components, circuit fundamentals and basic electronics.</p><div class="tags"><span>Electronics</span><span>Circuits</span></div></article>
-    <article class="panel skill reveal"><i class="fa-solid fa-brain"></i><h3>Artificial Intelligence</h3><p>Exploring AI tools, intelligent technologies and creative applications.</p><div class="tags"><span>AI Tools</span><span>Innovation</span></div></article>
-    <article class="panel skill reveal"><i class="fa-solid fa-computer"></i><h3>Computer Skills</h3><p>Computer operation, internet usage and digital productivity tools.</p><div class="tags"><span>Computer</span><span>Internet</span></div></article>
-    <article class="panel skill reveal"><i class="fa-solid fa-code"></i><h3>Web Development</h3><p>Building personal websites using modern web technologies.</p><div class="tags"><span>HTML</span><span>CSS</span></div></article>
-    <article class="panel skill reveal"><i class="fa-solid fa-file-excel"></i><h3>Microsoft Office</h3><p>Working with documents, spreadsheets and presentations.</p><div class="tags"><span>Word</span><span>Excel</span><span>PowerPoint</span></div></article>
-  </div>
-</section>
+    <section class="section section-about" id="about">
+      <div class="section-heading">
+        <div><p class="section-index">01 / INTRODUCTION</p><h2>Curiosity drives<br><span class="muted-heading">everything.</span></h2></div>
+        <p class="section-aside">A little about who I am, what I have studied and the technology that inspires me.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-main reveal">
+          <div class="mini-label">THE PERSON BEHIND THE SCREEN</div>
+          <h3>Hello, I'm Sawon<br>Baidya<span class="accent">.</span></h3>
+          <p>I completed my BSc in Electrical and Electronic Engineering at AKMU, Dhaka, Bangladesh. My curiosity now leads me deeper into Artificial Intelligence, modern technology, computer systems and digital innovation.</p>
+          <p>I enjoy learning, experimenting with digital tools and turning ideas into practical projects. I believe consistent learning and curiosity are powerful tools for building a meaningful future in technology.</p>
+          <a class="text-link" href="#contact">Have a conversation <span>↗</span></a>
+        </div>
+        <div class="about-facts reveal">
+          <div class="fact-card"><span class="fact-number">01</span><div><small>EDUCATION</small><strong>BSc in EEE</strong><p>AKMU · Dhaka</p></div><span class="fact-icon">⌁</span></div>
+          <div class="fact-card"><span class="fact-number">02</span><div><small>MAIN INTEREST</small><strong>Artificial Intelligence</strong><p>Exploring emerging technology</p></div><span class="fact-icon">✳</span></div>
+          <div class="fact-card"><span class="fact-number">03</span><div><small>BASED IN</small><strong>Bangladesh</strong><p>South Asia</p></div><span class="fact-icon">◎</span></div>
+          <div class="fact-card"><span class="fact-number">04</span><div><small>CURRENTLY BUILDING</small><strong>Digital experiences</strong><p>HTML · CSS · JavaScript</p></div><span class="fact-icon">⌘</span></div>
+        </div>
+      </div>
+    </section>
 
-<section class="section container" id="projects">
-  <div class="section-head reveal"><span class="kicker">03 / SELECTED WORK</span><h2>Ideas into <em>experiments.</em></h2><p>A growing collection of digital creations and technology explorations.</p></div>
-  <div class="filters reveal" role="group" aria-label="Filter projects">
-    <button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="web">Web</button><button class="filter" data-filter="exploration">Exploration</button>
-  </div>
-  <div class="projects-grid" id="projectsGrid">
-    <article class="project panel reveal" data-category="web">
-      <div class="project-art art-web"><div class="window-dots"><i></i><i></i><i></i></div><div class="art-logo">SB<span>.</span></div><div class="art-bars"><i></i><i></i><i></i></div><small>PERSONAL / PORTFOLIO</small></div>
-      <div class="project-body"><div class="project-meta"><span>WEB DEVELOPMENT</span><span>01</span></div><h3>Personal Portfolio</h3><p>A personal website presenting my background, interests, skills and growing work in technology.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://sawon22-tech.github.io" target="_blank" rel="noopener noreferrer">Visit live website <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-    </article>
-    <article class="project panel reveal" data-category="exploration">
-      <div class="project-art art-ai"><div class="ai-core"><i class="fa-solid fa-brain"></i></div><span class="ai-node n1"></span><span class="ai-node n2"></span><span class="ai-node n3"></span><small>LEARNING / RESEARCH</small></div>
-      <div class="project-body"><div class="project-meta"><span>TECH EXPLORATION</span><span>02</span></div><h3>AI Exploration</h3><p>Ongoing exploration of artificial intelligence tools, emerging technologies and practical creative applications.</p><div class="tags"><span>Artificial Intelligence</span><span>Research</span></div><span class="project-link muted">Ongoing learning <i class="fa-solid fa-arrow-trend-up"></i></span></div>
-    </article>
-  </div>
-  <p class="note"><i class="fa-solid fa-circle-info"></i> Add future projects by duplicating a project card and editing its title, details, category and link.</p>
-</section>
+    <section class="section section-expertise" id="expertise">
+      <div class="section-heading">
+        <div><p class="section-index">02 / CAPABILITIES</p><h2>Knowledge meets<br><span class="muted-heading">curiosity.</span></h2></div>
+        <p class="section-aside">A selection of areas from my engineering background and ongoing technology exploration.</p>
+      </div>
+      <div class="expertise-grid">
+        <article class="expertise-card reveal"><div class="card-top"><span>01</span><span class="line-icon">⌁</span></div><h3>Electrical Engineering</h3><p>Engineering fundamentals, electrical machines and power-system concepts.</p><div class="tag-row"><span>Electrical</span><span>Power Systems</span></div></article>
+        <article class="expertise-card reveal"><div class="card-top"><span>02</span><span class="line-icon">⌬</span></div><h3>Electronics & Circuits</h3><p>Electronic components, circuit fundamentals and basic electronics.</p><div class="tag-row"><span>Electronics</span><span>Circuits</span></div></article>
+        <article class="expertise-card expertise-feature reveal"><div class="card-top"><span>03</span><span class="line-icon">✳</span></div><div class="feature-label">CURRENT EXPLORATION</div><h3>Artificial Intelligence</h3><p>Exploring AI tools, intelligent systems and practical creative applications.</p><div class="tag-row"><span>AI Tools</span><span>Innovation</span></div></article>
+        <article class="expertise-card reveal"><div class="card-top"><span>04</span><span class="line-icon">⌘</span></div><h3>Computer Skills</h3><p>Computer operation, internet usage and digital productivity tools.</p><div class="tag-row"><span>Computing</span><span>Productivity</span></div></article>
+        <article class="expertise-card reveal"><div class="card-top"><span>05</span><span class="line-icon">〈〉</span></div><h3>Web Development</h3><p>Creating and improving responsive websites with modern front-end tools.</p><div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></article>
+        <article class="expertise-card reveal"><div class="card-top"><span>06</span><span class="line-icon">▦</span></div><h3>Microsoft Office</h3><p>Working with documents, spreadsheets and presentation tools.</p><div class="tag-row"><span>Word</span><span>Excel</span><span>PowerPoint</span></div></article>
+      </div>
+    </section>
 
-<section class="section container" id="journey">
-  <div class="section-head reveal"><span class="kicker">04 / BACKGROUND</span><h2>Education & <em>learning path.</em></h2><p>The foundation behind my interest in engineering and technology.</p></div>
-  <div class="timeline">
-    <article class="timeline-item reveal"><span class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></span><div class="panel timeline-card"><small>EDUCATION</small><h3>BSc in Electrical & Electronic Engineering</h3><strong>AKMU · Dhaka, Bangladesh</strong><p>Graduated in Electrical and Electronic Engineering, building a foundation in electrical systems, electronics and engineering principles.</p></div></article>
-    <article class="timeline-item reveal"><span class="timeline-icon"><i class="fa-solid fa-laptop-code"></i></span><div class="panel timeline-card"><small>CONTINUOUS LEARNING</small><h3>Web Development & Digital Skills</h3><p>Practicing website creation and developing digital productivity skills through hands-on learning.</p></div></article>
-    <article class="timeline-item reveal"><span class="timeline-icon"><i class="fa-solid fa-brain"></i></span><div class="panel timeline-card"><small>EXPLORATION</small><h3>Artificial Intelligence & Emerging Technology</h3><p>Exploring AI tools, intelligent technologies and ways they can support creative and practical work.</p></div></article>
-  </div>
-  <p class="note"><i class="fa-solid fa-circle-info"></i> Exact dates were not available in the previous portfolio, so none have been guessed.</p>
-</section>
+    <section class="section section-projects" id="projects">
+      <div class="section-heading">
+        <div><p class="section-index">03 / SELECTED WORK</p><h2>Ideas into<br><span class="muted-heading">experiments.</span></h2></div>
+        <p class="section-aside">A growing collection of digital creations and technology explorations. More projects will be added as I build.</p>
+      </div>
+      <div class="project-toolbar"><span>SELECTED PROJECTS <b>— 02</b></span><div class="filter-buttons"><button class="filter-btn active" data-filter="all">All work</button><button class="filter-btn" data-filter="web">Web</button><button class="filter-btn" data-filter="explore">Exploration</button></div></div>
+      <div class="projects-grid">
+        <article class="project-card project-large reveal" data-category="web">
+          <div class="project-visual visual-portfolio"><div class="visual-window"><div class="window-bar"><i></i><i></i><i></i><span>SAWON / PORTFOLIO</span></div><div class="window-content"><span>PERSONAL DIGITAL SPACE</span><strong>Ideas<br><em>in motion.</em></strong><div class="visual-lines"><i></i><i></i><i></i></div></div></div><span class="visual-stamp">WEB / 001</span></div>
+          <div class="project-info"><div><small>WEB DEVELOPMENT · 01</small><h3>Personal Portfolio</h3><p>A personal website presenting my background, interests, skills and growing work in technology.</p><div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div><a class="round-link" href="https://sawon22-tech.github.io/" target="_blank" rel="noreferrer" aria-label="Visit portfolio">↗</a></div>
+        </article>
+        <article class="project-card reveal" data-category="explore">
+          <div class="project-visual visual-ai"><div class="ai-orb"><span>AI</span></div><div class="ai-grid"></div><span class="visual-stamp">RESEARCH / 002</span></div>
+          <div class="project-info"><div><small>LEARNING · 02</small><h3>AI Exploration</h3><p>Ongoing exploration of artificial intelligence tools and practical applications.</p><div class="tag-row"><span>Artificial Intelligence</span><span>Research</span></div></div><span class="round-link round-muted">↗</span></div>
+        </article>
+      </div>
+      <p class="project-note"><span class="status-dot"></span> This portfolio is a living project — new experiments will appear here.</p>
+    </section>
 
-<section class="section container" id="certificates">
-  <div class="section-head reveal"><span class="kicker">05 / RECOGNITION</span><h2>Certificates & <em>achievements.</em></h2><p>A place to showcase verified courses, credentials and milestones.</p></div>
-  <article class="panel certificate-panel reveal"><div class="certificate-icon"><i class="fa-solid fa-award"></i></div><div><small class="kicker">YOUR NEXT MILESTONE</small><h3>Certificates coming soon</h3><p>No certificate details were included in the original portfolio. Add the real certificate name, issuing organization, date and credential link here when ready.</p></div><span class="verified"><i class="fa-solid fa-shield-halved"></i> Verified details only</span></article>
-</section>
+    <section class="section section-journey" id="journey">
+      <div class="section-heading">
+        <div><p class="section-index">04 / BACKGROUND</p><h2>The learning<br><span class="muted-heading">journey.</span></h2></div>
+        <p class="section-aside">The foundation behind my interest in engineering and the technologies shaping tomorrow.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="timeline-marker">01</div><div class="timeline-content"><small>EDUCATION</small><h3>BSc in Electrical & Electronic Engineering</h3><p class="timeline-place">AKMU · Dhaka, Bangladesh</p><p>Completed a degree in Electrical and Electronic Engineering, developing a foundation in electrical systems, electronics and engineering principles.</p></div><span class="timeline-side">ACADEMIC FOUNDATION</span></article>
+        <article class="timeline-item reveal"><div class="timeline-marker">02</div><div class="timeline-content"><small>CONTINUOUS LEARNING</small><h3>Web Development & Digital Skills</h3><p class="timeline-place">Independent practice</p><p>Practicing website creation and developing digital productivity skills through hands-on learning.</p></div><span class="timeline-side">PRACTICE & BUILD</span></article>
+        <article class="timeline-item reveal"><div class="timeline-marker">03</div><div class="timeline-content"><small>EXPLORATION</small><h3>Artificial Intelligence & Emerging Technology</h3><p class="timeline-place">Ongoing curiosity</p><p>Exploring AI tools, intelligent technologies and ways they can support creative and practical work.</p></div><span class="timeline-side">WHAT'S NEXT</span></article>
+      </div>
+    </section>
 
-<section class="section container" id="live-time">
-  <div class="section-head reveal"><span class="kicker">06 / LIVE WIDGET</span><h2>Time, right <em>now.</em></h2><p>Bangladesh Standard Time and a live calendar.</p></div>
-  <div class="time-grid">
-    <article class="panel time-card reveal"><span class="time-label"><i class="fa-regular fa-clock"></i> DHAKA LOCAL TIME</span><div id="liveClock">00:00:00</div><div id="liveAmPm">AM</div><p id="liveDate">Loading date...</p><small>Asia/Dhaka · UTC+6</small></article>
-    <article class="panel calendar-card reveal"><div class="calendar-head"><div><span class="time-label">LIVE CALENDAR</span><h3 id="calendarMonth">Loading...</h3></div><div class="calendar-controls"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
-      <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="calendarDays" class="calendar-days"></div><div class="calendar-foot"><span><i></i> Today</span><button id="todayButton">Go to today</button></div>
-    </article>
-  </div>
-</section>
+    <section class="section live-section" id="live">
+      <div class="section-heading">
+        <div><p class="section-index">05 / LIVE DASHBOARD</p><h2>Time, right<br><span class="muted-heading">now.</span></h2></div>
+        <p class="section-aside">A live clock and calendar set to Bangladesh Standard Time.</p>
+      </div>
+      <div class="live-grid">
+        <div class="clock-panel reveal"><div class="panel-label"><span class="status-dot"></span> DHAKA LOCAL TIME <span class="utc-label">UTC +06:00</span></div><div class="clock-time" id="clockTime">--:--<span>:--</span></div><div class="clock-date" id="clockDate">Loading Bangladesh date…</div><div class="clock-footer"><span>ASIA / DHAKA</span><span id="clockPeriod">BANGLADESH STANDARD TIME</span></div></div>
+        <div class="calendar-panel reveal"><div class="calendar-head"><div><small>LIVE CALENDAR</small><h3 id="calendarTitle">Loading…</h3></div><div class="calendar-controls"><button id="prevMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div><div class="calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="calendar-days" id="calendarDays"></div><div class="calendar-footer"><span><i class="today-dot"></i> Today</span><button id="todayButton">Go to today ↗</button></div></div>
+      </div>
+    </section>
 
-<!-- NEW: GITHUB LIVE PROFILE -->
-<section class="section container" id="github">
-  <div class="section-head reveal"><span class="kicker">07 / OPEN SOURCE</span><h2>GitHub <em>activity.</em></h2><p>Live public profile statistics from GitHub. Data is loaded directly from the public GitHub API.</p></div>
-  <div class="github-grid">
-    <article class="panel github-profile reveal"><div class="github-avatar"><img id="githubAvatar" src="https://github.com/sawon22-tech.png" alt="Sawon Baidya GitHub avatar" loading="lazy"></div><div><span class="time-label">GITHUB PROFILE</span><h3 id="githubName">Sawon Baidya</h3><p id="githubBio">Loading public profile…</p><a class="project-link" href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer">View GitHub profile <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>
-    <div class="github-stats">
-      <article class="panel github-stat reveal"><i class="fa-solid fa-book-open"></i><small>PUBLIC REPOSITORIES</small><strong id="repoCount">—</strong></article>
-      <article class="panel github-stat reveal"><i class="fa-solid fa-users"></i><small>FOLLOWERS</small><strong id="followerCount">—</strong></article>
-      <article class="panel github-stat reveal"><i class="fa-solid fa-user-plus"></i><small>FOLLOWING</small><strong id="followingCount">—</strong></article>
-      <article class="panel github-stat reveal"><i class="fa-solid fa-star"></i><small>PUBLIC STARS</small><strong id="starCount">—</strong></article>
-    </div>
-    <p class="github-status" id="githubStatus" aria-live="polite">Connecting to GitHub…</p>
-  </div>
-</section>
+    <section class="section github-section" id="github">
+      <div class="github-card reveal">
+        <div class="github-copy"><p class="section-index">06 / OPEN SOURCE</p><h2>Building in<br><span class="muted-heading">public.</span></h2><p>Explore my public GitHub profile and follow along as I learn, experiment and create.</p><a class="button button-primary" href="https://github.com/sawon22-tech" target="_blank" rel="noreferrer">Visit GitHub <span>↗</span></a></div>
+        <div class="github-stats"><div class="github-profile"><img src="https://github.com/sawon22-tech.png" alt="Sawon Baidya GitHub avatar" loading="lazy"><div><strong>Sawon Baidya</strong><span>@sawon22-tech</span></div><span class="github-live">PUBLIC PROFILE</span></div><div class="stats-grid"><div><strong id="repoCount">—</strong><span>REPOSITORIES</span></div><div><strong id="followerCount">—</strong><span>FOLLOWERS</span></div><div><strong id="followingCount">—</strong><span>FOLLOWING</span></div><div><strong id="starCount">—</strong><span>PUBLIC STARS</span></div></div><p class="github-status" id="githubStatus">Connecting to GitHub…</p></div>
+      </div>
+    </section>
 
-<!-- 08 / CONNECTED WORLD - EXPANDED TECHNOLOGY ZONE -->
-<section class="section container" id="globe-section">
-  <div class="section-head reveal">
-    <span class="kicker">08 / CONNECTED WORLD</span>
-    <h2>Technology <em>without borders.</em></h2>
-    <p>Explore the ideas, discoveries and innovations shaping our connected future.</p>
-  </div>
+    <section class="section discovery-section" id="discover">
+      <div class="section-heading">
+        <div><p class="section-index">07 / CONNECTED WORLD</p><h2>Technology without<br><span class="muted-heading">borders.</span></h2></div>
+        <p class="section-aside">Explore ideas and innovations shaping our connected future.</p>
+      </div>
+      <div class="discovery-grid">
+        <a class="discovery-card reveal" href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noreferrer"><span>01 / INTELLIGENCE</span><div class="discovery-symbol">✳</div><h3>Artificial Intelligence</h3><p>Explore how intelligent systems learn from data, recognize patterns and support problem-solving.</p><b>EXPLORE AI ↗</b></a>
+        <a class="discovery-card reveal" href="https://www.ibm.com/topics/robotics" target="_blank" rel="noreferrer"><span>02 / AUTOMATION</span><div class="discovery-symbol">⌘</div><h3>Robotics</h3><p>Discover how machines, sensors and control systems work together to perform useful tasks.</p><b>EXPLORE ROBOTICS ↗</b></a>
+        <a class="discovery-card reveal" href="https://www.ibm.com/think/topics/quantum-computing" target="_blank" rel="noreferrer"><span>03 / COMPUTING</span><div class="discovery-symbol">◈</div><h3>Future Computing</h3><p>Learn about advanced computing ideas influencing tomorrow's digital world.</p><b>EXPLORE COMPUTING ↗</b></a>
+      </div>
+    </section>
 
-  <div class="tech-intro panel reveal">
-    <div class="tech-intro-copy">
-      <span class="tech-status"><i class="fa-solid fa-circle"></i> EXPLORE THE FUTURE</span>
-      <h3>A world powered by <span>innovation.</span></h3>
-      <p>From Artificial Intelligence to Robotics, technology is transforming how we live, learn and connect. Explore some of the fields shaping tomorrow.</p>
-    </div>
-    <div class="tech-intro-icon" aria-hidden="true"><i class="fa-solid fa-earth-asia"></i></div>
-  </div>
+    <section class="section contact-section" id="contact">
+      <div class="contact-top"><p class="section-index">08 / GET IN TOUCH</p><span class="contact-orbit">✳</span></div>
+      <div class="contact-grid">
+        <div><h2>Have an idea?<br><span class="gradient-text">Let's talk.</span></h2><p class="contact-intro">Interested in technology, collaboration or simply want to say hello? Send me a message.</p><div class="contact-details"><a href="mailto:sawonbaidya87@gmail.com">sawonbaidya87@gmail.com <span>↗</span></a><a href="https://github.com/sawon22-tech" target="_blank" rel="noreferrer">github.com/sawon22-tech <span>↗</span></a></div></div>
+        <form class="contact-form" id="contactForm">
+          <label>Your name<input name="name" type="text" placeholder="Enter your name" required maxlength="80"></label>
+          <label>Email address<input name="email" type="email" placeholder="you@example.com" required maxlength="120"></label>
+          <label>Subject<input name="subject" type="text" placeholder="What would you like to discuss?" required maxlength="120"></label>
+          <label>Message<textarea name="message" rows="4" placeholder="Write your message…" required maxlength="3000"></textarea></label>
+          <button class="button button-primary form-submit" type="submit">Prepare email <span>↗</span></button>
+          <p class="form-note">Your email app will open with the message prepared. This form does not store or send data to a server.</p>
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-  <div class="panel globe-panel reveal">
-    <div id="techGlobe" role="img" aria-label="Interactive 3D globe showing global technology connections"></div>
-    <div class="globe-caption">
-      <span><i class="fa-solid fa-circle-nodes"></i> GLOBAL CONNECTIONS</span>
-      <span>DRAG TO ROTATE · SCROLL TO ZOOM</span>
-    </div>
-  </div>
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">S<span>.</span></span><span class="brand-name">SAWON BAIDYA<small>ENGINEERING · TECHNOLOGY</small></span></a><p>Designed with curiosity & a love for technology.</p><div><span>© <span id="yearNow"></span> SAWON BAIDYA</span><a href="#top">BACK TO TOP ↑</a></div></footer>
 
-  <div class="tech-cards">
-    <article class="panel tech-card reveal">
-      <div class="tech-card-icon"><i class="fa-solid fa-brain"></i></div>
-      <span>01 / INTELLIGENCE</span>
-      <h3>Artificial Intelligence</h3>
-      <p>Explore how intelligent systems learn from data, recognize patterns and support problem-solving.</p>
-      <a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank" rel="noopener noreferrer">Explore AI <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-    </article>
-    <article class="panel tech-card reveal">
-      <div class="tech-card-icon"><i class="fa-solid fa-robot"></i></div>
-      <span>02 / AUTOMATION</span>
-      <h3>Robotics</h3>
-      <p>Discover how machines, sensors and control systems work together to perform useful tasks.</p>
-      <a href="https://www.ibm.com/think/topics/robotics" target="_blank" rel="noopener noreferrer">Explore Robotics <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-    </article>
-    <article class="panel tech-card reveal">
-      <div class="tech-card-icon"><i class="fa-solid fa-microchip"></i></div>
-      <span>03 / COMPUTING</span>
-      <h3>Future Computing</h3>
-      <p>Learn about advanced computing ideas and the technologies influencing tomorrow's digital world.</p>
-      <a href="https://www.ibm.com/think/topics/quantum-computing" target="_blank" rel="noopener noreferrer">Explore Computing <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-    </article>
-  </div>
-
-  <div class="panel tech-fact reveal">
-    <div class="fact-icon"><i class="fa-solid fa-lightbulb"></i></div>
-    <div class="fact-content">
-      <span>TECHNOLOGY DISCOVERY</span>
-      <h3>Did you know?</h3>
-      <p id="techFact" aria-live="polite">Artificial Intelligence can help computers recognize patterns in data.</p>
-    </div>
-    <button type="button" id="newTechFact" class="fact-button">New fact <i class="fa-solid fa-rotate"></i></button>
-  </div>
-</section>
-
-<!-- NEW: INTERACTIVE TERMINAL -->
-<section class="section container" id="terminal">
-  <div class="section-head reveal"><span class="kicker">09 / DEVELOPER CONSOLE</span><h2>Explore my <em>terminal.</em></h2><p>Try a command to learn more about my background, skills and projects.</p></div>
-  <div class="panel terminal-window reveal"><div class="terminal-top"><div class="window-dots"><i></i><i></i><i></i></div><span>SAWON@PORTFOLIO:~</span><button id="terminalClear" type="button">CLEAR</button></div><div class="terminal-output" id="terminalOutput" aria-live="polite"><p class="terminal-muted">Welcome. Type <b>help</b> to see available commands.</p></div><form id="terminalForm" class="terminal-input-row"><label for="terminalInput">sawon@portfolio:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" placeholder="type a command…" aria-label="Terminal command"><button type="submit" aria-label="Run command"><i class="fa-solid fa-arrow-right"></i></button></form><div class="terminal-hints"><button type="button" data-command="help">help</button><button type="button" data-command="about">about</button><button type="button" data-command="skills">skills</button><button type="button" data-command="projects">projects</button><button type="button" data-command="contact">contact</button></div></div>
-</section>
-
-<!-- NEW: DIGITAL RESUME -->
-<section class="section container" id="resume">
-  <div class="section-head reveal"><span class="kicker">10 / PROFESSIONAL PROFILE</span><h2>Digital <em>resume.</em></h2><p>A convenient way to preview or download my CV.</p></div>
-  <div class="panel resume-panel reveal"><div class="resume-copy"><div class="icon-box"><i class="fa-solid fa-file-pdf"></i></div><h3>Sawon Baidya</h3><p>Electrical & Electronic Engineering graduate · AI and technology enthusiast</p><div class="resume-actions"><a class="btn btn-primary" href="Sawon Baidya Resume.pdf" target="_blank" rel="noopener">Preview CV <i class="fa-regular fa-eye"></i></a><a class="btn btn-outline" href="Sawon Baidya Resume.pdf" download>Download PDF <i class="fa-solid fa-download"></i></a></div><small>Uses the existing <code>Sawon Baidy Resume.pdf</code> file in your website repository.</small></div><div class="resume-preview"><iframe src="cv.pdf#toolbar=0&navpanes=0" title="Sawon Baidya CV preview" loading="lazy"></iframe><div class="resume-fallback">If the preview does not load, use the Preview CV or Download PDF link.</div></div></div>
-</section>
-
-<section class="section container" id="contact">
-  <div class="section-head reveal"><span class="kicker">11 / GET IN TOUCH</span><h2>Have an idea? <em>Let's talk.</em></h2><p>Interested in technology, collaboration or simply want to say hello? Send me a message.</p></div>
-  <div class="contact-grid">
-    <article class="panel contact-info reveal"><div class="icon-box"><i class="fa-regular fa-paper-plane"></i></div><h3>Let's create something meaningful.</h3><p>I'm always interested in learning, exchanging ideas and connecting with people who are passionate about technology.</p><a href="mailto:sawonbaidya87@gmail.com"><i class="fa-regular fa-envelope"></i> sawonbaidya87@gmail.com</a><a href="https://github.com/sawon22-tech" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> github.com/sawon22-tech</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i> Facebook</a></article>
-    <form class="panel contact-form reveal" id="contactForm">
-      <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" maxlength="80" required></div>
-      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" maxlength="120" required></div>
-      <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" placeholder="What would you like to discuss?" maxlength="120" required></div>
-      <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Write your message..." maxlength="3000" required></textarea></div>
-      <button class="btn btn-primary submit-btn" type="submit">Prepare email <i class="fa-regular fa-paper-plane"></i></button>
-      <p class="form-note" id="formNote">This form opens your email app with the message filled in. It does not send or store data on a server.</p>
-    </form>
-  </div>
-</section>
-</main>
-
-<footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-icon">S<span>.</span></span> SAWON BAIDYA</a><p>Designed with curiosity & a love for technology.</p><span>© <span id="copyrightYear"></span> Sawon Baidya</span></div></footer>
-<button class="back-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
-
-<!-- NEW: FLOATING AI-STYLE PERSONAL ASSISTANT (LOCAL FAQ, NO API KEY REQUIRED) -->
-<div class="assistant-launcher-wrap"><button class="assistant-launcher" id="assistantLauncher" aria-label="Open Sawon personal assistant" aria-expanded="false"><i class="fa-solid fa-robot"></i><span>Ask Sawon AI</span><b></b></button></div>
-<section class="assistant-panel" id="assistantPanel" aria-label="Sawon personal assistant" aria-hidden="true"><div class="assistant-head"><div class="assistant-avatar"><i class="fa-solid fa-robot"></i></div><div><strong>Sawon's Assistant</strong><small><span></span> Online · Portfolio guide</small></div><button id="assistantClose" aria-label="Close assistant"><i class="fa-solid fa-xmark"></i></button></div><div class="assistant-messages" id="assistantMessages" aria-live="polite"><div class="assistant-message bot">Hi! I'm Sawon's portfolio assistant. Ask me about his education, skills, projects, GitHub or contact details.</div></div><div class="assistant-suggestions"><button type="button" data-question="Tell me about Sawon">About</button><button type="button" data-question="What are his skills?">Skills</button><button type="button" data-question="How can I contact him?">Contact</button></div><form id="assistantForm" class="assistant-form"><input id="assistantInput" maxlength="240" placeholder="Ask a question…" aria-label="Ask the assistant" required><button type="submit" aria-label="Send question"><i class="fa-solid fa-paper-plane"></i></button></form><p class="assistant-disclaimer">Demo assistant · answers from this portfolio only</p></section>
-<div class="toast" id="siteToast" role="status" aria-live="polite"></div>
-<div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
-
-<script>
-(() => {
-  const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-
-  // Theme preference
-  const themeButton = $('#themeToggle');
-  const savedTheme = localStorage.getItem('sawon-theme');
-  if (savedTheme === 'light') document.documentElement.dataset.theme = 'light';
-  const updateThemeIcon = () => {
-    const light = document.documentElement.dataset.theme === 'light';
-    themeButton.innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
-    themeButton.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-  };
-  updateThemeIcon();
-  themeButton.addEventListener('click', () => {
-    document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    localStorage.setItem('sawon-theme', document.documentElement.dataset.theme);
-    updateThemeIcon();
-  });
-
-  // Mobile navigation
-  const menu = $('#menuToggle'), nav = $('#navLinks');
-  menu.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    menu.setAttribute('aria-expanded', String(open));
-    menu.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
-  });
-  $$('#navLinks a').forEach(a => a.addEventListener('click', () => {
-    nav.classList.remove('open'); menu.setAttribute('aria-expanded','false');
-    menu.innerHTML = '<i class="fa-solid fa-bars"></i>';
-  }));
-
-  // Typewriter
-  const words = ['Artificial Intelligence','Modern Technology','Digital Innovation','Engineering'];
-  let wordIndex=0, charIndex=0, deleting=false;
-  const typing = $('#typing');
-  function type() {
-    const word = words[wordIndex];
-    charIndex += deleting ? -1 : 1;
-    typing.textContent = word.slice(0, charIndex);
-    let delay = deleting ? 48 : 88;
-    if (!deleting && charIndex === word.length) { deleting=true; delay=1250; }
-    else if (deleting && charIndex === 0) { deleting=false; wordIndex=(wordIndex+1)%words.length; delay=350; }
-    setTimeout(type, delay);
-  }
-  type();
-
-  // Project filters
-  $$('.filter').forEach(button => button.addEventListener('click', () => {
-    $$('.filter').forEach(b => b.classList.toggle('active', b === button));
-    const filter = button.dataset.filter;
-    $$('.project').forEach(card => card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter));
-  }));
-
-  // Scroll progress, back-to-top, active navigation
-  const progress = $('#scrollProgress'), backTop = $('#backToTop');
-  const sections = $$('main section[id]'), navLinks = $$('#navLinks a');
-  function onScroll() {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
-    backTop.classList.toggle('visible', scrollY > 450);
-    let current = 'home';
-    sections.forEach(section => { if (scrollY >= section.offsetTop - 150) current = section.id; });
-    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-  }
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  backTop.addEventListener('click', () => scrollTo({top:0,behavior:'smooth'}));
-
-  // Reveal animations
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('shown'); observer.unobserve(entry.target); }
-    }), {threshold:.12});
-    $$('.reveal').forEach(el => observer.observe(el));
-  } else $$('.reveal').forEach(el => el.classList.add('shown'));
-
-  // Bangladesh time and calendar
-  <div class="live-clock">
-    <div id="liveTime">Loading time...</div>
-    <div id="liveDate">Loading date...</div>
-    <div id="liveZone">BANGLADESH STANDARD TIME (UTC+6)</div>
-</div>
-  }
-  function updateClock() {
-    const now = new Date();
-    $('#liveClock').textContent = clockFmt.format(now);
-    $('#liveAmPm').textContent = new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hour12:true}).formatToParts(now).find(x=>x.type==='dayPeriod').value.toUpperCase();
-    $('#liveDate').textContent = dateFmt.format(now);
-    $('#copyrightYear').textContent = dhakaToday().year;
-  }
-  updateClock(); setInterval(updateClock,1000);
-  let today=dhakaToday(), viewYear=today.year, viewMonth=today.month;
-  function renderCalendar() {
-    $('#calendarMonth').textContent = new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(viewYear,viewMonth,1)));
-    const grid=$('#calendarDays'); grid.innerHTML='';
-    const first=new Date(Date.UTC(viewYear,viewMonth,1)).getUTCDay();
-    const count=new Date(Date.UTC(viewYear,viewMonth+1,0)).getUTCDate();
-    for(let i=0;i<first;i++){const blank=document.createElement('span');blank.className='day empty';grid.append(blank);}
-    for(let d=1;d<=count;d++){const cell=document.createElement('span');cell.className='day';cell.textContent=d;
-      if(viewYear===today.year&&viewMonth===today.month&&d===today.day){cell.classList.add('today');cell.setAttribute('aria-label','Today');}
-      grid.append(cell);}
-  }
-  function changeMonth(n){const d=new Date(Date.UTC(viewYear,viewMonth+n,1));viewYear=d.getUTCFullYear();viewMonth=d.getUTCMonth();renderCalendar();}
-  $('#prevMonth').addEventListener('click',()=>changeMonth(-1));
-  $('#nextMonth').addEventListener('click',()=>changeMonth(1));
-  $('#todayButton').addEventListener('click',()=>{today=dhakaToday();viewYear=today.year;viewMonth=today.month;renderCalendar();});
-  renderCalendar();
-
-  // Contact form: safely compose a mailto message (no fake server submission)
-  $('#contactForm').addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(data.get('subject'));
-    const body = encodeURIComponent('Name: '+data.get('name')+'\nEmail: '+data.get('email')+'\n\n'+data.get('message'));
-    $('#formNote').textContent = 'Your email app should open with the message ready. Please review and press Send there.';
-    location.href = 'mailto:sawonbaidya87@gmail.com?subject='+subject+'&body='+body;
-  });
-
-  // Technology Zone: random fact button
-  const techFacts = [
-    "AI systems can recognize patterns in large amounts of data.",
-    "Robots can use sensors to understand their surroundings.",
-    "The internet connects billions of devices around the world.",
-    "Machine Learning is an important branch of Artificial Intelligence.",
-    "Quantum computing uses principles of quantum mechanics.",
-    "Computer vision helps machines interpret images and videos.",
-    "Cloud computing provides access to computing resources over the internet.",
-    "Modern microprocessors contain billions of transistors.",
-    "Cybersecurity helps protect digital information and systems.",
-    "Some robots can learn to perform tasks using data and feedback."
-  ];
-  const factElement = document.getElementById("techFact");
-  const factButton = document.getElementById("newTechFact");
-  if (factElement && factButton) {
-    let previousFact = 0;
-    factButton.addEventListener("click", () => {
-      let nextFact = Math.floor(Math.random() * techFacts.length);
-      if (techFacts.length > 1) {
-        while (nextFact === previousFact) {
-          nextFact = Math.floor(Math.random() * techFacts.length);
-        }
-      }
-      previousFact = nextFact;
-      factElement.style.opacity = "0";
-      setTimeout(() => {
-        factElement.textContent = techFacts[nextFact];
-        factElement.style.opacity = "1";
-      }, 180);
-    });
-  }
-
-
-
-/ Keep your existing JavaScript above this point.
-  })();
-</script>
-
-<!-- 3D Globe Library -->
-<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
-
-<!-- Your Website JavaScript -->
-<script src="./script.js?v=10"></script>
-
-</body>
-</html>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script src="./script.js" defer></script>
 </body>
 </html>
